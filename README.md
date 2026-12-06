@@ -12,30 +12,27 @@ A fast, dark-themed, responsive Adsterra monetization platform and free online u
 
 ---
 
-## How to Add Your Official Adsterra Codes
+## Integrated Adsterra Ad Units (Units A–J)
 
-> **Important:** RozKeTools ships with **zero fabricated publisher IDs, zone keys, or ad URLs**. Every slot displays a clean replace-ready fallback until you insert your official Adsterra tags.
+All 10 supplied ad units are preserved verbatim inside `src/config/ads.js` (`AD_MASTER_CODES`):
 
-### Option A: Using the Built-In Ad Manager UI (Recommended)
-1. Open the app and navigate to **Ad Manager** (`/ad-manager` or click **Deploy Faster** in the header).
-2. In the **16 Ad Formats** tab, select any format (for example, `728×90 Leaderboard`, `320×50 Mobile Banner`, `300×250 Medium Rectangle`, `Native Banner`, or `160×600 Wide Skyscraper`).
-3. Paste your official Adsterra `<script>` invocation snippet into the code box. Every mapped slot across Homepage, Tool Pages, and Blog Articles inherits that format code automatically.
-4. *(Optional)* Switch to **Page Placements (39)** to toggle individual slots on/off, adjust Desktop/Mobile visibility, or paste a slot-specific zone override for A/B testing.
-5. Open **Smartlink System**, **Popunder Policy**, and **Social Bar** tabs to paste your official Adsterra Direct Link URLs and script tags.
-6. Click **Copy AD_MASTER_CODES JS** and replace the contents of `src/config/ads.js` before running your production build.
+| Unit | Type / Size | Status by Default | Mapped Placements |
+| --- | --- | --- | --- |
+| **Unit B** | Native Banner (`container-a0e7ce94ab071c5f114723bff23b42af`) | **Enabled** | Below Homepage Hero, Tool Related Section, Blog Related Section (single container per page, once-per-session script load) |
+| **Unit E** | Banner `468 × 60` | **Enabled** | Mid-content / instructions (`>= 468px` width only) |
+| **Unit F** | Banner `300 × 250` | **Enabled** | Between tool sections, below tool results, mid-article (desktop & mobile) |
+| **Unit G** | Banner `160 × 600` | **Enabled** | Desktop sticky sidebar rail (`>= 1024px`) |
+| **Unit H** | Banner `160 × 300` | **Enabled** | Wide desktop sidebar (`>= 1280px` only) |
+| **Unit I** | Banner `320 × 50` | **Enabled** | Mobile header & mobile footer (`< 768px`) |
+| **Unit J** | Banner `728 × 90` | **Enabled** | Desktop header & desktop footer (`>= 768px` & container `>= 728px`) |
+| **Unit A** | External Script (`abscloud.org/1/...`) | **Disabled by default** | Stored in `AD_MASTER_CODES.popunder` — verify format & compliance in Adsterra before enabling |
+| **Unit C** | External Script (`bauval.org/14/...`) | **Disabled by default** | Stored in `AD_MASTER_CODES.socialBar` — verify format & non-intrusive display before enabling |
+| **Unit D** | Smartlink (`araplhn.org/4/...`) | **Disabled by default** | Stored in `AD_MASTER_CODES.smartlinks` — never auto-redirects; enable manually only as a clearly labeled sponsored link |
 
-### Option B: Direct File Edit (`src/config/ads.js`)
-Open `src/config/ads.js` and paste your official Adsterra snippets inside:
-- `AD_MASTER_CODES.formats.<format_key>.code`
-- `AD_MASTER_CODES.placements.<slot_id>.code` (optional per-slot override)
-- `AD_MASTER_CODES.smartlinks.mainOffer.destinationUrl` / `secondaryCta` / `contentRecommendation` / `offerCards`
-- `AD_MASTER_CODES.popunder.code` (or `scriptUrl`) — strictly user-initiated and session-capped
-- `AD_MASTER_CODES.socialBar.code`
-
-### Duplicate-Script & Policy Safety
-- `src/utils/adScriptLoader.ts` prevents duplicate external script loading across route transitions and enforces a single instance for Social Bar and Popunder scripts.
-- **Popunder** is disabled by default and only triggers on an explicit user click (`triggerUserInitiatedPopunder`) subject to `sessionFrequencyCap`.
-- **Performance Dashboard** displays real inventory metrics calculated from `AD_MASTER_CODES`, while simulated Revenue / Impressions / Clicks / RPM cards are explicitly marked **`DEMO DATA`** until connected to your live Adsterra reporting API.
+### Managing Ads & Adsterra Network Filtering
+- **Centralized Control**: Open `/ad-manager` to toggle any unit or placement on/off, adjust desktop vs. mobile visibility, or export updated `src/config/ads.js` code.
+- **Technical Safeguards**: `src/utils/adScriptLoader.ts` isolates each `atOptions` banner in its own same-origin iframe (preventing global `atOptions` collisions), deduplicates external scripts across SPA navigation, guards fixed banners with `ResizeObserver`, and lazy-loads below-the-fold slots.
+- **Manual Network Filtering Required**: Client-side HTML/JS cannot filter ad creatives served inside third-party ad network scripts. Configure Adsterra Publisher Dashboard filters manually to block adult, gambling, malware, or deceptive ad categories.
 
 ---
 

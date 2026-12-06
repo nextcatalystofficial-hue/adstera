@@ -19,18 +19,23 @@ import {
 /**
  * Universal Adsterra AdSlot Component (src/components/AdSlot.jsx)
  *
- * Maps either a specific `slotId` (from AD_MASTER_CODES.placements) or a
- * `formatKey` (from AD_MASTER_CODES.formats) automatically to its configured
- * official Adsterra script, with:
- * - Duplicate-script prevention via adScriptLoader registry
- * - Separate Desktop (>=768px) & Mobile (<768px) visibility enforcement
- * - Safe height reservation (zero CLS) and horizontal overflow guard
- * - Graceful error handling & empty-slot fallback preview
+ * Features:
+ * - Centralized enable/disable and separate desktop/mobile visibility
+ * - Viewport + container ResizeObserver width guard (never forces fixed banners
+ *   into narrow columns or causes horizontal overflow)
+ * - Lazy-loading via IntersectionObserver for below-the-fold placements
+ * - Isolated iframe execution for `atOptions` banners + once-per-session
+ *   deduplication for external scripts & native containers
+ * - Graceful fallback spacing when an ad script is blocked or fails to load
+ * - `previewOnly` mode for Format Library showcase without duplicate script mounts
+ *
  * @param {{
  *   slotId?: string,
  *   formatKey?: string,
  *   showControls?: boolean,
  *   forceShow?: boolean,
+ *   previewOnly?: boolean,
+ *   eager?: boolean,
  *   className?: string,
  * }} props
  */
@@ -39,23 +44,28 @@ export function AdSlot({
   formatKey = '',
   showControls = false,
   forceShow = false,
+  previewOnly = false,
+  eager = false,
   className = '',
 }) {
   const { config, updatePlacement, updateFormat } = useAdMaster();
   const { navigate } = useRouter();
   const containerRef = useRef(null);
   const mountRef = useRef(null);
-  const [inView, setInView] = useState(forceShow);
+  const [inView, setInView] = useState(forceShow || eager || previewOnly);
   const [mountError, setMountError] = useState('');
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  const [viewportWidth, setViewportWidth] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1280
   );
+  const [containerWidth, setContainerWidth] = useState(0);
 
   useEffect(() => {
-    const onResize = () => setIsDesktop(window.innerWidth >= 768);
+    const onResize = () => setViewportWidth(window.innerWidth);
     window.addEventListener('resize', onResize, { passive: true });
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  const isDesktop = viewportWidth >= 768;
 
   // Resolve placement and/or format definition from centralized AD_MASTER_CODES
   const placement = slotId ? config.placements[slotId] : null;
@@ -68,6 +78,10 @@ export function AdSlot({
   const dimensions = placement ? placement.dimensions : formatDef ? formatDef.dimensions : 'Responsive';
   const widthSpec = placement ? placement.width : formatDef ? formatDef.width : 'responsive';
   const heightSpec = placement ? placement.height : formatDef ? formatDef.height : 90;
+  const minViewportWidth =
+    placement && typeof placement.minViewportWidth === 'number'
+      ? placement.minViewportWidth
+      : 0;
 
   const enabled = placement
     ? Boolean(placement.enabled && (formatDef ? formatDef.enabled : true))
@@ -75,15 +89,32 @@ export function AdSlot({
   const desktopEnabled = placement ? placement.desktopEnabled : Boolean(formatDef?.desktopEnabled);
   const mobileEnabled = placement ? placement.mobileEnabled : Boolean(formatDef?.mobileEnabled);
 
-  // Slot-specific code override takes precedence; otherwise automatically inherits format code!
+  // Slot-specific code override takes precedence; otherwise automatically inherits format code
   const resolvedCode =
     placement && hasRealAdCode(placement.code)
       ? placement.code
       : formatDef?.code || '';
   const hasRealCode = hasRealAdCode(resolvedCode);
 
+  const fixedWidth = typeof widthSpec === 'number' ? widthSpec : null;
+
+  // Measure actual container width so fixed-width banners never clip or overflow narrow columns
   useEffect(() => {
-    if (inView || forceShow) return;
+    if (previewOnly || !containerRef.current || typeof ResizeObserver === 'undefined') return;
+    const el = containerRef.current;
+    const updateWidth = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0) setContainerWidth(Math.floor(rect.width));
+    };
+    updateWidth();
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [previewOnly, enabled, viewportWidth]);
+
+  // Lazy-load below-the-fold ad placements via IntersectionObserver
+  useEffect(() => {
+    if (inView || forceShow || eager || previewOnly) return;
     const node = containerRef.current;
     if (!node || typeof IntersectionObserver === 'undefined') {
       setInView(true);
@@ -96,25 +127,37 @@ export function AdSlot({
           observer.disconnect();
         }
       },
-      { rootMargin: '220px 0px' }
+      { rootMargin: '200px 0px' }
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [inView, forceShow]);
+  }, [inView, forceShow, eager, previewOnly]);
 
-  const deviceAllowed = forceShow ? true : isDesktop ? desktopEnabled : mobileEnabled;
+  const deviceAllowed = forceShow || previewOnly ? true : isDesktop ? desktopEnabled : mobileEnabled;
+  const viewportFits =
+    forceShow || previewOnly
+      ? true
+      : viewportWidth >= minViewportWidth &&
+        (!fixedWidth || viewportWidth >= fixedWidth);
+  const containerFits =
+    forceShow || previewOnly || !fixedWidth || containerWidth === 0
+      ? true
+      : containerWidth >= fixedWidth;
+
+  const canRenderLiveScript =
+    !previewOnly &&
+    config.globalEnabled &&
+    enabled &&
+    deviceAllowed &&
+    viewportFits &&
+    containerFits &&
+    inView &&
+    hasRealCode &&
+    resolvedFormatKey !== 'popunder' &&
+    resolvedFormatKey !== 'smartlink';
 
   useEffect(() => {
-    if (
-      !config.globalEnabled ||
-      !enabled ||
-      !deviceAllowed ||
-      !inView ||
-      !hasRealCode ||
-      resolvedFormatKey === 'popunder' ||
-      resolvedFormatKey === 'smartlink' ||
-      !mountRef.current
-    ) {
+    if (!canRenderLiveScript || !mountRef.current) {
       return;
     }
 
@@ -122,18 +165,33 @@ export function AdSlot({
       setMountError('');
       const singletonKey =
         resolvedFormatKey === 'social_bar' ? 'rzk_social_bar_singleton' : undefined;
-      return mountAdSnippet(mountRef.current, resolvedCode, { singletonKey });
+      return mountAdSnippet(mountRef.current, resolvedCode, {
+        singletonKey,
+        width: widthSpec,
+        height: heightSpec,
+        onError: (msg) => setMountError(msg),
+      });
     } catch (err) {
-      setMountError(err instanceof Error ? err.message : 'Script mount error');
+      setMountError(err instanceof Error ? err.message : 'Advertisement unavailable');
       return undefined;
     }
-  }, [config.globalEnabled, enabled, deviceAllowed, inView, hasRealCode, resolvedCode, resolvedFormatKey]);
+  }, [
+    canRenderLiveScript,
+    resolvedCode,
+    resolvedFormatKey,
+    widthSpec,
+    heightSpec,
+  ]);
 
   if (!placement && !formatDef) return null;
-  if (!config.globalEnabled && !showControls) return null;
-  if (!enabled && !showControls) return null;
+  if (!config.globalEnabled && !showControls && !previewOnly) return null;
+  if (!enabled && !showControls && !previewOnly) return null;
   if (!deviceAllowed) return null;
-  if (!hasRealCode && !config.showEmptyFallback && !showControls) return null;
+  if (!viewportFits) return null;
+  if (!hasRealCode && !config.showEmptyFallback && !showControls && !previewOnly) return null;
+  if (!previewOnly && !forceShow && fixedWidth && containerWidth > 0 && containerWidth < fixedWidth) {
+    return null;
+  }
 
   const handleToggle = () => {
     if (placement) {
@@ -143,29 +201,36 @@ export function AdSlot({
     }
   };
 
-  const fixedWidth = typeof widthSpec === 'number' ? widthSpec : null;
+  // Compact horizontal padding on 320px mobile banner so 320px fits cleanly without overflow
+  const isCompactMobileBanner = fixedWidth === 320;
 
   return (
     <aside
       ref={containerRef}
-      id={uniqueId}
+      id={previewOnly ? `${uniqueId}__preview` : uniqueId}
       data-ad-slot-id={uniqueId}
       data-ad-format={resolvedFormatKey || ''}
       aria-label={`Advertisement: ${label}`}
       className={`w-full max-w-full ${className}`}
     >
       <div
-        className={`mx-auto rounded-2xl border p-3 transition-colors ${
+        className={`mx-auto rounded-2xl border transition-colors ${
+          isCompactMobileBanner ? 'px-0 py-2 sm:p-3' : 'p-2.5 sm:p-3'
+        } ${
           enabled
             ? 'border-white/10 bg-[#0E1320]/90'
-            : 'border-white/5 bg-[#090C15]/60 opacity-65'
+            : 'border-white/5 bg-[#090C15]/60 opacity-75'
         }`}
       >
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+        <div
+          className={`mb-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 ${
+            isCompactMobileBanner ? 'px-2.5 sm:px-0' : ''
+          }`}
+        >
+          <div className="flex min-w-0 flex-wrap items-center gap-1.5">
             <span className="font-medium text-slate-300">Advertisement</span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono text-blue-400 truncate">{uniqueId}</span>
+            <span className="truncate font-mono text-blue-400">{uniqueId}</span>
             {locationText && (
               <>
                 <span aria-hidden="true" className="hidden sm:inline">·</span>
@@ -174,8 +239,8 @@ export function AdSlot({
             )}
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="font-mono text-[11px] text-slate-400 tabular-nums">{dimensions}</span>
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="font-mono text-[11px] tabular-nums text-slate-400">{dimensions}</span>
             {showControls && (
               <button
                 type="button"
@@ -197,36 +262,36 @@ export function AdSlot({
           <div
             style={{
               width: fixedWidth ? `min(100%, ${fixedWidth}px)` : '100%',
-              minHeight: `${Math.max(50, heightSpec)}px`,
+              minHeight: `${Math.max(50, previewOnly ? Math.min(heightSpec, 120) : heightSpec)}px`,
             }}
-            className={`relative flex flex-col items-center justify-center rounded-xl border border-dashed px-3 py-2.5 text-center ${
-              enabled
-                ? 'border-blue-500/30 bg-[#070A12]'
-                : 'border-slate-700/60 bg-[#06080E]'
+            className={`relative flex flex-col items-center justify-center rounded-xl border text-center ${
+              canRenderLiveScript && !mountError
+                ? 'border-white/5 bg-[#070A12]'
+                : enabled
+                  ? 'border-dashed border-blue-500/30 bg-[#070A12] px-3 py-2.5'
+                  : 'border-dashed border-slate-700/60 bg-[#06080E] px-3 py-2.5'
             }`}
           >
             {mountError ? (
-              <p className="flex items-center gap-1.5 text-xs text-amber-300">
-                <AlertTriangle className="h-4 w-4 shrink-0" />
-                Safe fallback active: {mountError}
-              </p>
-            ) : !enabled ? (
-              <p className="text-xs text-slate-500">Slot disabled in AD_MASTER_CODES</p>
-            ) : hasRealCode &&
-              resolvedFormatKey !== 'popunder' &&
-              resolvedFormatKey !== 'smartlink' ? (
-              <div ref={mountRef} className="flex w-full items-center justify-center" />
-            ) : (
-              <div className="flex flex-col items-center gap-1">
+              <div className="flex flex-col items-center gap-1 px-3 py-2">
+                <p className="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                  <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-400/80" />
+                  <span>Ad space reserved ({dimensions})</span>
+                </p>
+                <p className="text-[11px] text-slate-500">{mountError}</p>
+              </div>
+            ) : previewOnly ? (
+              <div className="flex flex-col items-center gap-1 px-2">
                 <p className="text-xs font-semibold text-slate-200">
                   {label}{' '}
                   <span className="font-mono text-purple-300">({dimensions})</span>
                 </p>
                 <p className="text-[11px] text-slate-400">
-                  Mapped to{' '}
-                  <code className="font-mono text-blue-300">
-                    AD_MASTER_CODES.{placement ? `placements.${placement.id}` : `formats.${formatDef?.key}`}
-                  </code>
+                  {hasRealCode
+                    ? enabled
+                      ? 'Supplied Ad Unit integrated · Active on mapped placements'
+                      : 'Supplied Ad Unit stored verbatim · Disabled by default for safety'
+                    : 'Optional replace-ready slot in AD_MASTER_CODES'}
                 </p>
                 <div className="mt-1 flex flex-wrap items-center justify-center gap-3 text-[11px]">
                   <span className="text-slate-500">
@@ -244,9 +309,31 @@ export function AdSlot({
                     className="inline-flex items-center gap-1 font-semibold text-blue-400 hover:text-blue-300"
                   >
                     <SlidersHorizontal className="h-3 w-3" />
-                    Insert Official Code
+                    Inspect / Edit Code
                   </button>
                 </div>
+              </div>
+            ) : !enabled ? (
+              <p className="text-xs text-slate-500">Slot disabled in AD_MASTER_CODES</p>
+            ) : hasRealCode &&
+              resolvedFormatKey !== 'popunder' &&
+              resolvedFormatKey !== 'smartlink' ? (
+              <div
+                ref={mountRef}
+                className="flex w-full items-center justify-center overflow-hidden"
+              />
+            ) : (
+              <div className="flex flex-col items-center gap-1">
+                <p className="text-xs font-semibold text-slate-200">
+                  {label}{' '}
+                  <span className="font-mono text-purple-300">({dimensions})</span>
+                </p>
+                <p className="text-[11px] text-slate-400">
+                  Mapped to{' '}
+                  <code className="font-mono text-blue-300">
+                    AD_MASTER_CODES.{placement ? `placements.${placement.id}` : `formats.${formatDef?.key}`}
+                  </code>
+                </p>
               </div>
             )}
           </div>
@@ -257,12 +344,7 @@ export function AdSlot({
 }
 
 /**
- * Top Advertisement Zones Rail (5 configurable top positions with unique IDs):
- * - rzk_top_leaderboard_728x90 (Desktop 728x90)
- * - rzk_top_mobile_320x50 (Mobile 320x50)
- * - rzk_top_large_970x90 (Wide Desktop 970x90)
- * - rzk_top_native (Native Banner)
- * - rzk_top_responsive (Responsive Display Banner)
+ * Top Advertisement Zones Rail (Header: Unit J 728x90 Desktop / Unit I 320x50 Mobile)
  */
 export function TopAdvertisementZones() {
   const { config } = useAdMaster();
@@ -281,9 +363,9 @@ export function TopAdvertisementZones() {
 
   return (
     <div className="border-b border-white/5 bg-[#080B14]">
-      <div className="mx-auto max-w-7xl space-y-2.5 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-2 px-2 py-2.5 sm:px-6 lg:px-8">
         {topIds.map((id) => (
-          <AdSlot key={id} slotId={id} />
+          <AdSlot key={id} slotId={id} eager />
         ))}
       </div>
     </div>
@@ -291,11 +373,13 @@ export function TopAdvertisementZones() {
 }
 
 /**
- * Transparent, User-Initiated Smartlink CTA Button
+ * Transparent, User-Initiated Smartlink CTA Button (Ad Unit D)
+ * Disabled by default; never auto-redirects or disguises as normal navigation.
  * @param {{
  *   target?: 'mainOffer' | 'secondaryCta' | 'contentRecommendation',
  *   variant?: 'primary' | 'secondary' | 'subtle',
  *   labelOverride?: string,
+ *   showWhenDisabled?: boolean,
  *   className?: string,
  * }} props
  */
@@ -303,6 +387,7 @@ export function SmartlinkButton({
   target = 'mainOffer',
   variant = 'primary',
   labelOverride = '',
+  showWhenDisabled = false,
   className = '',
 }) {
   const { config } = useAdMaster();
@@ -312,8 +397,8 @@ export function SmartlinkButton({
     target === 'secondaryCta'
       ? sl.secondaryCta
       : target === 'contentRecommendation'
-      ? sl.contentRecommendation
-      : sl.mainOffer;
+        ? sl.contentRecommendation
+        : sl.mainOffer;
 
   const label = labelOverride || item.label;
   const rawUrl = (item.destinationUrl || '').trim();
@@ -321,6 +406,10 @@ export function SmartlinkButton({
     config.globalEnabled &&
     sl.enabled &&
     (rawUrl.startsWith('https://') || rawUrl.startsWith('http://'));
+
+  if (!valid && !showWhenDisabled) {
+    return null;
+  }
 
   const styleMap = {
     primary:
@@ -338,7 +427,7 @@ export function SmartlinkButton({
         target="_blank"
         rel="noopener noreferrer sponsored"
         data-smartlink-id={item.id}
-        className={`inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all whitespace-nowrap ${styleMap[variant]} ${className}`}
+        className={`inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-semibold transition-all ${styleMap[variant]} ${className}`}
       >
         <span>{label}</span>
         <ExternalLink className="h-4 w-4 shrink-0" />
@@ -351,17 +440,17 @@ export function SmartlinkButton({
       type="button"
       data-smartlink-id={item.id}
       onClick={() => navigate('/ad-manager?tab=smartlinks')}
-      title="Paste your official Adsterra Smartlink URL inside AD_MASTER_CODES.smartlinks"
-      className={`inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all whitespace-nowrap ${styleMap[variant]} ${className}`}
+      title="Ad Unit D Smartlink is disabled by default. Enable it manually in Ad Manager if desired."
+      className={`inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-2 text-xs font-semibold text-slate-300 transition-colors hover:border-blue-400/50 hover:text-white ${className}`}
     >
-      <span>{label}</span>
-      <ExternalLink className="h-4 w-4 shrink-0 opacity-80" />
+      <span>{label} (Disabled)</span>
+      <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 opacity-80" />
     </button>
   );
 }
 
 /**
- * Dedicated Popunder Integration Component (Permitted User-Initiated Only)
+ * Dedicated External Script Unit A (Popunder) Module — DISABLED BY DEFAULT
  */
 export function PopunderIntegration() {
   const { config, updateConfig } = useAdMaster();
@@ -371,7 +460,9 @@ export function PopunderIntegration() {
 
   const handleTrigger = () => {
     if (!config.globalEnabled || !pop.enabled) {
-      setStatusMsg('Popunder is disabled. Enable it in AD_MASTER_CODES after pasting your official tag.');
+      setStatusMsg(
+        'Ad Unit A is disabled by default until verified in Adsterra. Enable it manually only after confirming its format.'
+      );
       return;
     }
     const res = triggerUserInitiatedPopunder(
@@ -392,12 +483,12 @@ export function PopunderIntegration() {
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
             <span className="font-mono text-blue-400">{pop.id}</span>
             <span aria-hidden="true">·</span>
-            <span>Cap: {pop.sessionFrequencyCap} / session</span>
+            <span>Ad Unit A · Cap: {pop.sessionFrequencyCap} / session</span>
             <span aria-hidden="true">·</span>
             <span>User-Gesture Only</span>
           </div>
           <h3 className="mt-1 text-base font-bold text-white">
-            Popunder Integration Module
+            Ad Unit A — External Script Module
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-slate-400">
             {pop.notes}
@@ -442,7 +533,7 @@ export function PopunderIntegration() {
           className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-white/10"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
-          Edit Popunder Config
+          Inspect Unit A Config
         </button>
       </div>
 
@@ -457,7 +548,7 @@ export function PopunderIntegration() {
 }
 
 /**
- * Dedicated Fixed Bottom Social Bar Container with Safe Mobile Clearance
+ * Dedicated Fixed Bottom Social Bar Container (Ad Unit C) — DISABLED BY DEFAULT
  */
 export function FixedSocialBar() {
   const { config } = useAdMaster();
@@ -478,17 +569,18 @@ export function FixedSocialBar() {
   const realCode = hasRealAdCode(sb.code || config.formats.social_bar.code);
   const activeCode = hasRealAdCode(sb.code) ? sb.code : config.formats.social_bar.code;
   const deviceAllowed = isDesktop ? sb.desktopEnabled : sb.mobileEnabled;
+  const isActive = Boolean(config.globalEnabled && sb.enabled && config.formats.social_bar.enabled);
 
   useEffect(() => {
-    if (!config.globalEnabled || !sb.enabled || !deviceAllowed || dismissed || !realCode || !mountRef.current) {
+    if (!isActive || !deviceAllowed || dismissed || !realCode || !mountRef.current) {
       return;
     }
     return mountAdSnippet(mountRef.current, activeCode, {
       singletonKey: 'rzk_fixed_social_bar_singleton',
     });
-  }, [config.globalEnabled, sb.enabled, deviceAllowed, dismissed, realCode, activeCode]);
+  }, [isActive, deviceAllowed, dismissed, realCode, activeCode]);
 
-  if (!config.globalEnabled || !sb.enabled || !deviceAllowed || dismissed) return null;
+  if (!isActive || !deviceAllowed || dismissed) return null;
   if (!realCode && !config.showEmptyFallback) return null;
 
   return (
@@ -508,13 +600,13 @@ export function FixedSocialBar() {
               <span className="shrink-0 font-mono text-purple-400">{sb.id}</span>
               <span className="hidden text-slate-600 sm:inline" aria-hidden="true">·</span>
               <span className="truncate text-slate-300">
-                Fixed Social Bar Container — Replace-Ready (Safe Mobile Clearance Enabled)
+                Fixed Social Bar Container — Replace-Ready
               </span>
             </div>
             <button
               type="button"
               onClick={() => navigate('/ad-manager?tab=socialbar')}
-              className="shrink-0 rounded-lg border border-blue-500/40 bg-blue-500/15 px-3 py-1 text-[11px] font-semibold text-blue-300 hover:bg-blue-500/25 whitespace-nowrap"
+              className="shrink-0 whitespace-nowrap rounded-lg border border-blue-500/40 bg-blue-500/15 px-3 py-1 text-[11px] font-semibold text-blue-300 hover:bg-blue-500/25"
             >
               Configure
             </button>

@@ -80,7 +80,10 @@ export function BlogListPage() {
         ))}
       </div>
 
-      <AdSlot slotId="rzk_blog_before_footer" className="mt-10" />
+      <div className="mt-10 space-y-4">
+        <AdSlot slotId="rzk_blog_before_footer" />
+        <AdSlot slotId="rzk_mob_before_footer" />
+      </div>
     </div>
   );
 }
@@ -254,8 +257,11 @@ export function BlogDetailPage({ slug }: { slug: string }) {
         </aside>
       </div>
 
-      {/* Blog Slot 6: Before Footer */}
-      <AdSlot slotId="rzk_blog_before_footer" className="mt-10" />
+      {/* Blog Slot 6: Before Footer (Desktop 728x90 / Mobile 320x50) */}
+      <div className="mt-10 space-y-4">
+        <AdSlot slotId="rzk_blog_before_footer" />
+        <AdSlot slotId="rzk_mob_before_footer" />
+      </div>
     </div>
   );
 }

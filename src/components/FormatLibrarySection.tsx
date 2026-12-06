@@ -140,23 +140,25 @@ export function FormatLibrarySection({ onEditFormat }: FormatLibrarySectionProps
                   ) : key === 'smartlink' ? (
                     <div className="rounded-xl border border-dashed border-purple-500/30 bg-[#070A12] p-4">
                       <p className="text-xs font-medium text-slate-300">
-                        Transparent Smartlink Button Preview
+                        Ad Unit D Smartlink Preview ({config.smartlinks.enabled ? 'Enabled · Sponsored Link' : 'Disabled by Default'})
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2.5">
                         <SmartlinkButton
                           target="mainOffer"
                           variant="primary"
+                          showWhenDisabled
                           className="!min-h-[38px] !px-3.5 !text-xs"
                         />
                         <SmartlinkButton
                           target="secondaryCta"
                           variant="secondary"
+                          showWhenDisabled
                           className="!min-h-[38px] !px-3.5 !text-xs"
                         />
                       </div>
                     </div>
                   ) : (
-                    <AdSlot formatKey={key} forceShow />
+                    <AdSlot formatKey={key} previewOnly />
                   )}
                 </div>
               </div>

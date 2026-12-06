@@ -109,17 +109,23 @@ export function HomePage() {
               Advanced Adsterra monetization architecture with configurable advertising placements, responsive layouts and centralized ad management.
             </p>
 
-            {/* Primary & Smartlink CTA Buttons */}
+            {/* Primary Utility CTAs + Optional Sponsored Smartlink CTAs (only when enabled) */}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <SmartlinkButton target="mainOffer" variant="primary" />
+              <Link
+                to="/tools"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-950/50 transition-all hover:from-blue-500 hover:to-purple-500"
+              >
+                <span>Explore All 12 Tools</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
               <a
                 href="#formats"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-blue-400/50 hover:bg-white/10 whitespace-nowrap"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-blue-400/50 hover:bg-white/10"
               >
                 <Layers className="h-4 w-4 text-blue-400" />
                 View All Formats
               </a>
-              <SmartlinkButton target="secondaryCta" variant="secondary" />
+              <SmartlinkButton target="mainOffer" variant="secondary" />
             </div>
 
             {/* Clean Unboxed Performance, Mobile-First & Fast-Loading Indicators */}

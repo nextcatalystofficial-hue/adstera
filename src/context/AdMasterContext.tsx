@@ -5,7 +5,7 @@ export type AdMasterConfigType = typeof AD_MASTER_CODES;
 export type FormatKey = keyof AdMasterConfigType['formats'];
 export type PlacementId = keyof AdMasterConfigType['placements'];
 
-const STORAGE_KEY = 'rozketools_ad_master_cloud_v3';
+const STORAGE_KEY = 'rozketools_ad_master_cloud_v4';
 
 interface AdMasterContextValue {
   config: AdMasterConfigType;
