@@ -121,7 +121,7 @@ export function AgeCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="dob-input" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor="dob-input" className="mb-1.5 block text-sm font-medium text-slate-300">
             {lang === 'hi' ? 'जन्म तिथि (Date of Birth)' : 'Date of Birth'}
           </label>
           <input
@@ -129,11 +129,11 @@ export function AgeCalculator() {
             type="date"
             value={dob}
             onChange={(e) => setDob(e.target.value)}
-            className="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-mono text-base text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+            className="w-full min-h-[46px] rounded-xl border border-white/10 bg-[#080B12] px-4 py-2.5 font-mono text-base text-white [color-scheme:dark] focus:border-blue-500 focus:outline-none"
           />
         </div>
         <div>
-          <label htmlFor="asof-input" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor="asof-input" className="mb-1.5 block text-sm font-medium text-slate-300">
             {lang === 'hi' ? 'इस तिथि तक आयु (Age As Of)' : 'Calculate Age As Of'}
           </label>
           <input
@@ -141,35 +141,35 @@ export function AgeCalculator() {
             type="date"
             value={asOf}
             onChange={(e) => setAsOf(e.target.value)}
-            className="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-mono text-base text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+            className="w-full min-h-[46px] rounded-xl border border-white/10 bg-[#080B12] px-4 py-2.5 font-mono text-base text-white [color-scheme:dark] focus:border-blue-500 focus:outline-none"
           />
         </div>
       </div>
 
       {result && !result.ok ? (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+        <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-300">
           {result.error}
         </div>
       ) : result && result.ok ? (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/70 via-white to-purple-50/40 p-6">
+          <div className="rounded-2xl border border-blue-500/25 bg-gradient-to-br from-blue-600/15 via-[#0B1020] to-purple-600/15 p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-semibold text-blue-700">
+                <p className="text-xs font-semibold text-blue-400">
                   {lang === 'hi' ? 'आपकी सटीक आयु' : 'Exact Chronological Age'}
                 </p>
                 <div className="mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-2">
                   <div>
-                    <span className="font-mono text-4xl font-bold text-slate-900 tabular-nums">{result.years}</span>
-                    <span className="ml-1.5 text-sm font-medium text-slate-600">{lang === 'hi' ? 'वर्ष' : 'Years'}</span>
+                    <span className="font-mono text-4xl font-bold text-white tabular-nums">{result.years}</span>
+                    <span className="ml-1.5 text-sm font-medium text-slate-400">{lang === 'hi' ? 'वर्ष' : 'Years'}</span>
                   </div>
                   <div>
-                    <span className="font-mono text-3xl font-bold text-blue-700 tabular-nums">{result.months}</span>
-                    <span className="ml-1.5 text-sm font-medium text-slate-600">{lang === 'hi' ? 'महीने' : 'Months'}</span>
+                    <span className="font-mono text-3xl font-bold text-blue-400 tabular-nums">{result.months}</span>
+                    <span className="ml-1.5 text-sm font-medium text-slate-400">{lang === 'hi' ? 'महीने' : 'Months'}</span>
                   </div>
                   <div>
-                    <span className="font-mono text-3xl font-bold text-purple-700 tabular-nums">{result.days}</span>
-                    <span className="ml-1.5 text-sm font-medium text-slate-600">{lang === 'hi' ? 'दिन' : 'Days'}</span>
+                    <span className="font-mono text-3xl font-bold text-purple-400 tabular-nums">{result.days}</span>
+                    <span className="ml-1.5 text-sm font-medium text-slate-400">{lang === 'hi' ? 'दिन' : 'Days'}</span>
                   </div>
                 </div>
               </div>
@@ -178,7 +178,7 @@ export function AgeCalculator() {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 whitespace-nowrap"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:from-blue-500 hover:to-purple-500 whitespace-nowrap"
                 >
                   {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                   {copied ? t(UI_COPY.common.copied) : t(UI_COPY.common.copyResult)}
@@ -186,7 +186,7 @@ export function AgeCalculator() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 whitespace-nowrap"
                 >
                   <RotateCcw className="h-4 w-4" />
                   {t(UI_COPY.common.reset)}
@@ -196,43 +196,43 @@ export function AgeCalculator() {
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <p className="text-xs text-slate-500">{lang === 'hi' ? 'कुल महीने' : 'Total Months'}</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-slate-900 tabular-nums">
+            <div className="rounded-xl border border-white/10 bg-[#080B12] p-4">
+              <p className="text-xs text-slate-400">{lang === 'hi' ? 'कुल महीने' : 'Total Months'}</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-white tabular-nums">
                 {result.totalMonths.toLocaleString('en-IN')}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <p className="text-xs text-slate-500">{lang === 'hi' ? 'कुल सप्ताह' : 'Total Weeks'}</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-slate-900 tabular-nums">
+            <div className="rounded-xl border border-white/10 bg-[#080B12] p-4">
+              <p className="text-xs text-slate-400">{lang === 'hi' ? 'कुल सप्ताह' : 'Total Weeks'}</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-white tabular-nums">
                 {result.totalWeeks.toLocaleString('en-IN')}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <p className="text-xs text-slate-500">{lang === 'hi' ? 'कुल दिन' : 'Total Days'}</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-slate-900 tabular-nums">
+            <div className="rounded-xl border border-white/10 bg-[#080B12] p-4">
+              <p className="text-xs text-slate-400">{lang === 'hi' ? 'कुल दिन' : 'Total Days'}</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-white tabular-nums">
                 {result.totalDays.toLocaleString('en-IN')}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <p className="text-xs text-slate-500">{lang === 'hi' ? 'कुल घंटे' : 'Total Hours'}</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-slate-900 tabular-nums">
+            <div className="rounded-xl border border-white/10 bg-[#080B12] p-4">
+              <p className="text-xs text-slate-400">{lang === 'hi' ? 'कुल घंटे' : 'Total Hours'}</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-white tabular-nums">
                 {result.totalHours.toLocaleString('en-IN')}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-5 py-4 text-sm text-slate-700">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#080B12] px-5 py-4 text-sm text-slate-300">
             <div>
-              <span className="text-slate-500">{lang === 'hi' ? 'जन्म का दिन: ' : 'Born on: '}</span>
-              <span className="font-semibold text-slate-900">{result.bornWeekday}</span>
+              <span className="text-slate-400">{lang === 'hi' ? 'जन्म का दिन: ' : 'Born on: '}</span>
+              <span className="font-semibold text-white">{result.bornWeekday}</span>
             </div>
             <div>
-              <span className="text-slate-500">{lang === 'hi' ? 'अगला जन्मदिन: ' : 'Next birthday in: '}</span>
-              <span className="font-mono font-semibold text-blue-700 tabular-nums">
+              <span className="text-slate-400">{lang === 'hi' ? 'अगला जन्मदिन: ' : 'Next birthday in: '}</span>
+              <span className="font-mono font-semibold text-blue-400 tabular-nums">
                 {result.daysUntilBirthday} {lang === 'hi' ? 'दिन' : 'days'}
               </span>{' '}
-              <span className="text-slate-500">({result.nextBdayWeekday})</span>
+              <span className="text-slate-400">({result.nextBdayWeekday})</span>
             </div>
           </div>
         </div>

@@ -139,10 +139,10 @@ export function ImageResizer() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-sm text-emerald-900">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+      <div className="flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
         <div>
-          <span className="font-semibold">{t(UI_COPY.common.privacyBannerTitle)}: </span>
+          <span className="font-semibold text-emerald-300">{t(UI_COPY.common.privacyBannerTitle)}: </span>
           <span>{t(UI_COPY.common.privacyBannerText)}</span>
         </div>
       </div>
@@ -154,7 +154,7 @@ export function ImageResizer() {
           e.preventDefault();
           handleFile(e.dataTransfer.files?.[0]);
         }}
-        className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/60 px-6 py-9 text-center transition-colors hover:border-blue-400"
+        className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/15 bg-[#080B12] px-6 py-9 text-center transition-colors hover:border-blue-500/60"
       >
         <input
           ref={fileInputRef}
@@ -163,8 +163,8 @@ export function ImageResizer() {
           onChange={(e) => handleFile(e.target.files?.[0])}
           className="hidden"
         />
-        <Upload className="h-8 w-8 text-blue-600" />
-        <p className="mt-3 text-base font-semibold text-slate-900">
+        <Upload className="h-8 w-8 text-blue-400" />
+        <p className="mt-3 text-base font-semibold text-white">
           {sourceFile
             ? `${sourceFile.name} (${origW} × ${origH} px)`
             : lang === 'hi'
@@ -174,14 +174,14 @@ export function ImageResizer() {
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+          className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:from-blue-500 hover:to-purple-500"
         >
           {sourceFile ? (lang === 'hi' ? 'दूसरी फोटो चुनें' : 'Change Image') : (lang === 'hi' ? 'इमेज चुनें' : 'Select Image')}
         </button>
       </div>
 
       {errorMsg && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
           {errorMsg}
         </div>
       )}
@@ -190,7 +190,7 @@ export function ImageResizer() {
         <div className="space-y-5">
           {/* Quick Presets */}
           <div>
-            <p className="mb-2 text-xs font-semibold text-slate-500">
+            <p className="mb-2 text-xs font-semibold text-slate-400">
               {lang === 'hi' ? 'लोकप्रिय साइज प्रीसेट:' : 'Quick Dimension Presets:'}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -199,7 +199,7 @@ export function ImageResizer() {
                   key={p.label}
                   type="button"
                   onClick={() => applyPreset(p.w, p.h)}
-                  className="min-h-[38px] rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
+                  className="min-h-[38px] rounded-lg border border-white/10 bg-[#080B12] px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-blue-500/50 hover:bg-blue-500/15 hover:text-blue-300"
                 >
                   {p.label} ({p.w}×{p.h})
                 </button>
@@ -208,9 +208,9 @@ export function ImageResizer() {
           </div>
 
           {/* Dimension Controls */}
-          <div className="grid grid-cols-1 items-end gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:grid-cols-4">
+          <div className="grid grid-cols-1 items-end gap-4 rounded-2xl border border-white/10 bg-[#080B12] p-5 sm:grid-cols-4">
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-slate-700">
+              <label className="mb-1.5 block text-sm font-medium text-slate-300">
                 {lang === 'hi' ? 'चौड़ाई (Width px)' : 'Width (px)'}
               </label>
               <input
@@ -219,12 +219,12 @@ export function ImageResizer() {
                 max="8000"
                 value={width}
                 onChange={(e) => handleWidthChange(e.target.value)}
-                className="w-full min-h-[44px] rounded-xl border border-slate-300 px-3.5 py-2 font-mono text-sm tabular-nums focus:border-blue-600 focus:outline-none"
+                className="w-full min-h-[44px] rounded-xl border border-white/10 bg-[#0D111C] px-3.5 py-2 font-mono text-sm text-white tabular-nums focus:border-blue-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-slate-700">
+              <label className="mb-1.5 block text-sm font-medium text-slate-300">
                 {lang === 'hi' ? 'ऊंचाई (Height px)' : 'Height (px)'}
               </label>
               <input
@@ -233,18 +233,18 @@ export function ImageResizer() {
                 max="8000"
                 value={height}
                 onChange={(e) => handleHeightChange(e.target.value)}
-                className="w-full min-h-[44px] rounded-xl border border-slate-300 px-3.5 py-2 font-mono text-sm tabular-nums focus:border-blue-600 focus:outline-none"
+                className="w-full min-h-[44px] rounded-xl border border-white/10 bg-[#0D111C] px-3.5 py-2 font-mono text-sm text-white tabular-nums focus:border-blue-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-slate-700">
+              <label className="mb-1.5 block text-sm font-medium text-slate-300">
                 {lang === 'hi' ? 'फॉर्मेट' : 'Format'}
               </label>
               <select
                 value={format}
                 onChange={(e) => setFormat(e.target.value as 'image/jpeg' | 'image/png' | 'image/webp')}
-                className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium focus:border-blue-600 focus:outline-none"
+                className="w-full min-h-[44px] rounded-xl border border-white/10 bg-[#0D111C] px-3 py-2 text-sm font-medium text-white focus:border-blue-500 focus:outline-none"
               >
                 <option value="image/jpeg">JPEG (.jpg)</option>
                 <option value="image/png">PNG (.png)</option>
@@ -257,8 +257,8 @@ export function ImageResizer() {
               onClick={() => setLockRatio((v) => !v)}
               className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
                 lockRatio
-                  ? 'border-blue-200 bg-blue-50 text-blue-700'
-                  : 'border-slate-200 bg-slate-50 text-slate-600'
+                  ? 'border-blue-500/40 bg-blue-500/15 text-blue-300'
+                  : 'border-white/10 bg-white/5 text-slate-400'
               }`}
             >
               {lockRatio ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}
@@ -271,7 +271,7 @@ export function ImageResizer() {
             <button
               type="button"
               onClick={handleResize}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-2.5 text-sm font-semibold text-white transition-all hover:from-blue-500 hover:to-purple-500"
             >
               {lang === 'hi' ? 'इमेज रीसाइज़ करें' : 'Resize Image'}
             </button>
@@ -279,7 +279,7 @@ export function ImageResizer() {
               <button
                 type="button"
                 onClick={handleDownload}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-purple-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-purple-800"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-purple-500/40 bg-purple-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-purple-500"
               >
                 <Download className="h-4 w-4" />
                 {lang === 'hi' ? 'रीसाइज़्ड इमेज डाउनलोड करें' : 'Download Resized Image'}
@@ -288,7 +288,7 @@ export function ImageResizer() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10"
             >
               <RotateCcw className="h-4 w-4" />
               {t(UI_COPY.common.reset)}
@@ -297,19 +297,19 @@ export function ImageResizer() {
 
           {/* Output Result */}
           {resizedUrl && (
-            <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-5">
+            <div className="rounded-2xl border border-blue-500/25 bg-blue-500/10 p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-white">
                   {lang === 'hi' ? 'रीसाइज़्ड आउटपुट तैयार है' : 'Resized Output Ready'}
                 </span>
-                <span className="font-mono text-xs text-slate-600 tabular-nums">
+                <span className="font-mono text-xs text-blue-300 tabular-nums">
                   {width} × {height} px · {(resizedSize / 1024).toFixed(1)} KB
                 </span>
               </div>
               <img
                 src={resizedUrl}
                 alt="Resized image preview"
-                className="max-h-72 w-full rounded-xl bg-white object-contain p-2"
+                className="max-h-72 w-full rounded-xl bg-[#04060A] object-contain p-2"
               />
             </div>
           )}

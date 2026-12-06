@@ -134,11 +134,11 @@ export function TextCaseConverter() {
     <div className="space-y-5">
       <div>
         <div className="mb-1.5 flex items-center justify-between">
-          <label htmlFor="case-converter-input" className="text-sm font-medium text-slate-700">
+          <label htmlFor="case-converter-input" className="text-sm font-medium text-slate-300">
             {lang === 'hi' ? 'टेक्स्ट दर्ज करें और नीचे केस चुनें' : 'Enter text and click any case transformation below'}
           </label>
           {lastAction && (
-            <span className="text-xs font-medium text-blue-700">
+            <span className="text-xs font-medium text-blue-400">
               {lang === 'hi' ? `लागू: ${lastAction}` : `Applied: ${lastAction}`}
             </span>
           )}
@@ -149,7 +149,7 @@ export function TextCaseConverter() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder={lang === 'hi' ? 'अपना टेक्स्ट यहाँ पेस्ट करें...' : 'Paste or type text here...'}
-          className="w-full rounded-2xl border border-slate-300 bg-white p-4 text-base leading-relaxed text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+          className="w-full rounded-2xl border border-white/10 bg-[#080B12] p-4 text-base leading-relaxed text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none"
         />
       </div>
 
@@ -160,7 +160,7 @@ export function TextCaseConverter() {
             key={b.label}
             type="button"
             onClick={() => applyTransform(b.label, b.fn)}
-            className="min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 sm:text-sm"
+            className="min-h-[42px] rounded-xl border border-white/10 bg-[#080B12] px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-blue-500/50 hover:bg-blue-500/15 hover:text-blue-300 sm:text-sm"
           >
             {b.label}
           </button>
@@ -168,8 +168,8 @@ export function TextCaseConverter() {
       </div>
 
       {/* Footer Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-        <p className="font-mono text-xs text-slate-500 tabular-nums">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+        <p className="font-mono text-xs text-slate-400 tabular-nums">
           {text.length} {lang === 'hi' ? 'अक्षर' : 'chars'} · {text.trim() ? text.trim().split(/\s+/).length : 0}{' '}
           {lang === 'hi' ? 'शब्द' : 'words'}
         </p>
@@ -179,7 +179,7 @@ export function TextCaseConverter() {
             type="button"
             onClick={handleCopy}
             disabled={!text}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-40 whitespace-nowrap"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2 text-sm font-semibold text-white transition-all hover:from-blue-500 hover:to-purple-500 disabled:opacity-40 whitespace-nowrap"
           >
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             {copied ? t(UI_COPY.common.copied) : t(UI_COPY.common.copyResult)}
@@ -188,7 +188,7 @@ export function TextCaseConverter() {
             type="button"
             onClick={handleDownload}
             disabled={!text}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-40 whitespace-nowrap"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 disabled:opacity-40 whitespace-nowrap"
           >
             <Download className="h-4 w-4" />
             .txt
@@ -199,7 +199,7 @@ export function TextCaseConverter() {
               setText('');
               setLastAction('');
             }}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 whitespace-nowrap"
           >
             <RotateCcw className="h-4 w-4" />
             {t(UI_COPY.common.reset)}

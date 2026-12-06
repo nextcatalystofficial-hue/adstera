@@ -285,16 +285,16 @@ export function PdfUtilities() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-sm text-emerald-900">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+      <div className="flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
         <div>
-          <span className="font-semibold">{t(UI_COPY.common.privacyBannerTitle)}: </span>
+          <span className="font-semibold text-emerald-300">{t(UI_COPY.common.privacyBannerTitle)}: </span>
           <span>{t(UI_COPY.common.privacyBannerText)}</span>
         </div>
       </div>
 
       {/* Mode Tabs */}
-      <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1.5 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-white/10 bg-[#080B12] p-1.5 sm:grid-cols-4">
         {tabs.map((item) => (
           <button
             key={item.id}
@@ -304,7 +304,9 @@ export function PdfUtilities() {
               clearFeedback();
             }}
             className={`min-h-[42px] rounded-lg px-3 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-              tab === item.id ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              tab === item.id
+                ? 'bg-blue-600 text-white shadow-xs'
+                : 'text-slate-400 hover:bg-white/5 hover:text-white'
             }`}
           >
             {lang === 'hi' ? item.hi : item.en}
@@ -313,12 +315,12 @@ export function PdfUtilities() {
       </div>
 
       {errorMsg && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+        <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-300">
           {errorMsg}
         </div>
       )}
       {statusMsg && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-300">
           {statusMsg}
         </div>
       )}
@@ -326,7 +328,7 @@ export function PdfUtilities() {
       {/* TAB 1: MERGE PDF */}
       {tab === 'merge' && (
         <div className="space-y-4">
-          <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/60 px-6 py-8 text-center">
+          <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/15 bg-[#080B12] px-6 py-8 text-center">
             <input
               ref={mergeInputRef}
               type="file"
@@ -335,14 +337,14 @@ export function PdfUtilities() {
               onChange={(e) => handleAddMergeFiles(e.target.files)}
               className="hidden"
             />
-            <FilePlus2 className="h-8 w-8 text-blue-600" />
-            <p className="mt-2 text-sm font-semibold text-slate-900">
+            <FilePlus2 className="h-8 w-8 text-blue-400" />
+            <p className="mt-2 text-sm font-semibold text-white">
               {lang === 'hi' ? 'मर्ज करने के लिए 2 या अधिक PDF फाइलें जोड़ें' : 'Select 2 or more PDF files to combine into one PDF'}
             </p>
             <button
               type="button"
               onClick={() => mergeInputRef.current?.click()}
-              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-2 text-sm font-semibold text-white hover:from-blue-500 hover:to-purple-500"
             >
               {lang === 'hi' ? 'पीडीएफ फाइलें चुनें' : 'Add PDF Files'}
             </button>
@@ -353,10 +355,10 @@ export function PdfUtilities() {
               {mergeFiles.map((file, idx) => (
                 <div
                   key={`${file.name}-${idx}`}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#080B12] px-4 py-3 text-sm"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-slate-900">
+                    <p className="truncate font-medium text-white">
                       {idx + 1}. {file.name}
                     </p>
                     <p className="font-mono text-xs text-slate-400 tabular-nums">
@@ -369,7 +371,7 @@ export function PdfUtilities() {
                       onClick={() => moveMergeFile(idx, -1)}
                       disabled={idx === 0}
                       aria-label="Move up"
-                      className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 disabled:opacity-30"
+                      className="rounded-lg p-2 text-slate-400 hover:bg-white/10 hover:text-white disabled:opacity-30"
                     >
                       <ArrowUp className="h-4 w-4" />
                     </button>
@@ -378,7 +380,7 @@ export function PdfUtilities() {
                       onClick={() => moveMergeFile(idx, 1)}
                       disabled={idx === mergeFiles.length - 1}
                       aria-label="Move down"
-                      className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 disabled:opacity-30"
+                      className="rounded-lg p-2 text-slate-400 hover:bg-white/10 hover:text-white disabled:opacity-30"
                     >
                       <ArrowDown className="h-4 w-4" />
                     </button>
@@ -386,7 +388,7 @@ export function PdfUtilities() {
                       type="button"
                       onClick={() => setMergeFiles((prev) => prev.filter((_, i) => i !== idx))}
                       aria-label="Remove file"
-                      className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                      className="rounded-lg p-2 text-slate-400 hover:bg-red-500/15 hover:text-red-400"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -399,7 +401,7 @@ export function PdfUtilities() {
                   type="button"
                   onClick={handleMergePdf}
                   disabled={busy || mergeFiles.length < 2}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-40"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white hover:from-blue-500 hover:to-purple-500 disabled:opacity-40"
                 >
                   <Download className="h-4 w-4" />
                   {busy ? 'Merging...' : lang === 'hi' ? 'पीडीएफ मर्ज और डाउनलोड करें' : 'Merge & Download PDF'}
@@ -410,7 +412,7 @@ export function PdfUtilities() {
                     setMergeFiles([]);
                     clearFeedback();
                   }}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/10"
                 >
                   <RotateCcw className="h-4 w-4" />
                   {t(UI_COPY.common.reset)}
@@ -424,7 +426,7 @@ export function PdfUtilities() {
       {/* TAB 2: EXTRACT PAGES */}
       {tab === 'split' && (
         <div className="space-y-4">
-          <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/60 px-6 py-8 text-center">
+          <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/15 bg-[#080B12] px-6 py-8 text-center">
             <input
               ref={splitInputRef}
               type="file"
@@ -432,7 +434,7 @@ export function PdfUtilities() {
               onChange={(e) => handleSelectSplitFile(e.target.files?.[0])}
               className="hidden"
             />
-            <p className="text-sm font-semibold text-slate-900">
+            <p className="text-sm font-semibold text-white">
               {splitFile
                 ? `${splitFile.name} (${splitPageCount} pages)`
                 : lang === 'hi'
@@ -442,16 +444,16 @@ export function PdfUtilities() {
             <button
               type="button"
               onClick={() => splitInputRef.current?.click()}
-              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-2 text-sm font-semibold text-white hover:from-blue-500 hover:to-purple-500"
             >
               {splitFile ? 'Change PDF' : 'Select PDF'}
             </button>
           </div>
 
           {splitFile && (
-            <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
+            <div className="space-y-4 rounded-2xl border border-white/10 bg-[#080B12] p-5">
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                <label className="mb-1.5 block text-sm font-medium text-slate-300">
                   {lang === 'hi'
                     ? `पेज रेंज दर्ज करें (1 से ${splitPageCount}, जैसे 1-3, 5)`
                     : `Pages to Extract (1 to ${splitPageCount}, e.g. 1-3, 5)`}
@@ -461,14 +463,14 @@ export function PdfUtilities() {
                   value={pageRange}
                   onChange={(e) => setPageRange(e.target.value)}
                   placeholder="1-3, 5"
-                  className="w-full min-h-[44px] rounded-xl border border-slate-300 px-4 py-2 font-mono text-sm focus:border-blue-600 focus:outline-none"
+                  className="w-full min-h-[44px] rounded-xl border border-white/10 bg-[#0D111C] px-4 py-2 font-mono text-sm text-white focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <button
                 type="button"
                 onClick={handleExtractPages}
                 disabled={busy}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-40"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white hover:from-blue-500 hover:to-purple-500 disabled:opacity-40"
               >
                 <Download className="h-4 w-4" />
                 {busy ? 'Extracting...' : lang === 'hi' ? 'चयनित पेज डाउनलोड करें' : 'Extract & Download PDF'}
@@ -481,7 +483,7 @@ export function PdfUtilities() {
       {/* TAB 3: IMAGES TO PDF */}
       {tab === 'img2pdf' && (
         <div className="space-y-4">
-          <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/60 px-6 py-8 text-center">
+          <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/15 bg-[#080B12] px-6 py-8 text-center">
             <input
               ref={imgInputRef}
               type="file"
@@ -490,7 +492,7 @@ export function PdfUtilities() {
               onChange={(e) => handleAddImgFiles(e.target.files)}
               className="hidden"
             />
-            <p className="text-sm font-semibold text-slate-900">
+            <p className="text-sm font-semibold text-white">
               {lang === 'hi'
                 ? 'JPG या PNG फोटो चुनें जिन्हें एक PDF में जोड़ना है'
                 : 'Select JPG or PNG images to bundle into a multi-page PDF'}
@@ -498,7 +500,7 @@ export function PdfUtilities() {
             <button
               type="button"
               onClick={() => imgInputRef.current?.click()}
-              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-2 text-sm font-semibold text-white hover:from-blue-500 hover:to-purple-500"
             >
               {lang === 'hi' ? 'इमेज जोड़ें' : 'Add JPG / PNG Images'}
             </button>
@@ -507,12 +509,14 @@ export function PdfUtilities() {
           {imgFiles.length > 0 && (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-xs font-semibold text-slate-600">Page Layout:</span>
+                <span className="text-xs font-semibold text-slate-400">Page Layout:</span>
                 <button
                   type="button"
                   onClick={() => setPageSizing('a4')}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${
-                    pageSizing === 'a4' ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-slate-200 text-slate-600'
+                    pageSizing === 'a4'
+                      ? 'border-blue-500 bg-blue-500/20 text-blue-300'
+                      : 'border-white/10 bg-[#080B12] text-slate-400'
                   }`}
                 >
                   Standard A4 Sheet
@@ -521,7 +525,9 @@ export function PdfUtilities() {
                   type="button"
                   onClick={() => setPageSizing('fit')}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${
-                    pageSizing === 'fit' ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-slate-200 text-slate-600'
+                    pageSizing === 'fit'
+                      ? 'border-blue-500 bg-blue-500/20 text-blue-300'
+                      : 'border-white/10 bg-[#080B12] text-slate-400'
                   }`}
                 >
                   Original Image Size
@@ -532,15 +538,15 @@ export function PdfUtilities() {
                 {imgFiles.map((f, i) => (
                   <div
                     key={`${f.name}-${i}`}
-                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm"
+                    className="flex items-center justify-between rounded-xl border border-white/10 bg-[#080B12] px-4 py-2.5 text-sm"
                   >
-                    <span className="truncate font-medium text-slate-800">
+                    <span className="truncate font-medium text-slate-200">
                       {i + 1}. {f.name}
                     </span>
                     <button
                       type="button"
                       onClick={() => setImgFiles((prev) => prev.filter((_, idx) => idx !== i))}
-                      className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                      className="rounded-lg p-1.5 text-slate-400 hover:bg-red-500/15 hover:text-red-400"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -553,7 +559,7 @@ export function PdfUtilities() {
                   type="button"
                   onClick={handleImagesToPdf}
                   disabled={busy}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-40"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white hover:from-blue-500 hover:to-purple-500 disabled:opacity-40"
                 >
                   <Download className="h-4 w-4" />
                   {busy ? 'Creating PDF...' : lang === 'hi' ? 'पीडीएफ बनाएं और डाउनलोड करें' : 'Create & Download PDF'}
@@ -561,7 +567,7 @@ export function PdfUtilities() {
                 <button
                   type="button"
                   onClick={() => setImgFiles([])}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/10"
                 >
                   <RotateCcw className="h-4 w-4" />
                   {t(UI_COPY.common.reset)}
@@ -575,7 +581,7 @@ export function PdfUtilities() {
       {/* TAB 4: INSPECT & CLEAN METADATA */}
       {tab === 'inspect' && (
         <div className="space-y-4">
-          <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/60 px-6 py-8 text-center">
+          <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/15 bg-[#080B12] px-6 py-8 text-center">
             <input
               ref={inspectInputRef}
               type="file"
@@ -583,43 +589,43 @@ export function PdfUtilities() {
               onChange={(e) => handleInspectFile(e.target.files?.[0])}
               className="hidden"
             />
-            <p className="text-sm font-semibold text-slate-900">
+            <p className="text-sm font-semibold text-white">
               {inspectFile ? inspectFile.name : 'Select a PDF to view document metadata or strip identifying info'}
             </p>
             <button
               type="button"
               onClick={() => inspectInputRef.current?.click()}
-              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-2 text-sm font-semibold text-white hover:from-blue-500 hover:to-purple-500"
             >
               {inspectFile ? 'Select Another PDF' : 'Inspect PDF'}
             </button>
           </div>
 
           {pdfMeta && (
-            <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
+            <div className="space-y-4 rounded-2xl border border-white/10 bg-[#080B12] p-5">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div>
-                  <p className="text-xs text-slate-500">Pages</p>
-                  <p className="mt-0.5 font-mono text-lg font-bold text-slate-900 tabular-nums">{pdfMeta.pages}</p>
+                  <p className="text-xs text-slate-400">Pages</p>
+                  <p className="mt-0.5 font-mono text-lg font-bold text-white tabular-nums">{pdfMeta.pages}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-500">File Size</p>
-                  <p className="mt-0.5 font-mono text-lg font-bold text-slate-900 tabular-nums">{pdfMeta.sizeKb} KB</p>
+                  <p className="text-xs text-slate-400">File Size</p>
+                  <p className="mt-0.5 font-mono text-lg font-bold text-white tabular-nums">{pdfMeta.sizeKb} KB</p>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-500">Embedded Author</p>
-                  <p className="mt-0.5 truncate text-sm font-medium text-slate-800">{pdfMeta.author}</p>
+                  <p className="text-xs text-slate-400">Embedded Author</p>
+                  <p className="mt-0.5 truncate text-sm font-medium text-slate-200">{pdfMeta.author}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-500">Creator App</p>
-                  <p className="mt-0.5 truncate text-sm font-medium text-slate-800">{pdfMeta.creator}</p>
+                  <p className="text-xs text-slate-400">Creator App</p>
+                  <p className="mt-0.5 truncate text-sm font-medium text-slate-200">{pdfMeta.creator}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleCleanMetadata}
                 disabled={busy}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-purple-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-purple-800 disabled:opacity-40"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-purple-500 disabled:opacity-40"
               >
                 <Download className="h-4 w-4" />
                 {busy ? 'Cleaning...' : 'Strip Metadata & Download Clean PDF'}

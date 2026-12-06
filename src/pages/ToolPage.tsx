@@ -8,7 +8,7 @@ import { ToolId } from '../types';
 import { ToolIcon } from '../components/ToolIcon';
 import { ToolCard } from '../components/ToolCard';
 import { FaqAccordion } from '../components/FaqAccordion';
-import { AdSlot } from '../components/AdSlot';
+import { AdSlot } from '../components/AdSlot.jsx';
 import { useSeo } from '../hooks/useSeo';
 
 import { PercentageCalculator } from '../tools/PercentageCalculator';
@@ -114,13 +114,13 @@ export function ToolPage({ slug }: { slug: string }) {
   if (!tool) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <h1 className="text-2xl font-bold text-slate-900">Tool Not Found</h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <h1 className="text-2xl font-bold text-white">Tool Not Found</h1>
+        <p className="mt-2 text-sm text-slate-400">
           The requested tool page does not exist. Explore all 12 working tools below.
         </p>
         <Link
           to="/tools"
-          className="mt-5 inline-flex rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+          className="mt-5 inline-flex rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white hover:from-blue-500 hover:to-purple-500"
         >
           {t(UI_COPY.hero.exploreAll)}
         </Link>
@@ -132,64 +132,75 @@ export function ToolPage({ slug }: { slug: string }) {
   const relatedTools = tool.relatedIds
     .map((id) => getToolById(id))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
-  const postResultSlotId =
-    tool.category === 'image' || tool.category === 'pdf'
-      ? 'rzk_below_image_result'
-      : 'rzk_below_calc_result';
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      {/* Tool Slot 1: Below Navigation */}
+      <AdSlot slotId="rzk_tool_below_nav" className="mb-6" />
+
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-        <Link to="/" className="hover:text-blue-700">
+      <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
+        <Link to="/" className="hover:text-blue-400">
           {t(UI_COPY.nav.home)}
         </Link>
-        <ChevronRight className="h-3.5 w-3.5 text-slate-300" />
-        <Link to={`/category/${tool.category}`} className="hover:text-blue-700">
+        <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
+        <Link to={`/category/${tool.category}`} className="hover:text-blue-400">
           {t(categoryInfo.label)}
         </Link>
-        <ChevronRight className="h-3.5 w-3.5 text-slate-300" />
-        <span className="font-medium text-slate-800">{t(tool.name)}</span>
+        <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
+        <span className="font-medium text-slate-200">{t(tool.name)}</span>
       </nav>
 
       {/* Main 2-Column Responsive Layout (Workspace + Desktop Sidebar) */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <main className="lg:col-span-8">
+          {/* Tool Slot 2: Before Tool Title (Configurable) */}
+          <AdSlot slotId="rzk_tool_before_title" className="mb-5" />
+
           {/* Tool Header */}
           <div className="flex items-start gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-xs">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg shadow-blue-950/50">
               <ToolIcon name={tool.iconName} className="h-6 w-6" />
             </span>
             <div>
-              <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
                 {t(tool.name)}
               </h1>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-400 sm:text-base">
                 {t(tool.longIntro)}
               </p>
             </div>
           </div>
 
+          {/* Tool Slot 3: Below Tool Description (Configurable) */}
+          <AdSlot slotId="rzk_tool_below_desc" className="mt-5" />
+
+          {/* Tool Slot 4: Above Tool Interface (Configurable) */}
+          <AdSlot slotId="rzk_tool_above_interface" className="mt-4" />
+
           {/* Interactive Tool Card */}
           <section
             aria-label={t(tool.name)}
-            className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7"
+            className="mt-6 glass-card rounded-2xl p-5 sm:p-7"
           >
             {renderToolWorkspace(tool.id)}
           </section>
 
-          {/* Post-Result Adsterra Slot (Safe spacing below results & downloads) */}
-          <AdSlot slotId={postResultSlotId} className="mt-8" />
+          {/* Tool Slot 5 + Mobile Specific Slot: Below Tool Results */}
+          <div className="mt-8 space-y-4">
+            <AdSlot slotId="rzk_tool_below_results" />
+            <AdSlot slotId="rzk_mob_below_results" />
+          </div>
 
           {/* Instructions */}
-          <section className="mt-10 rounded-2xl border border-slate-200 bg-slate-50/60 p-6">
-            <h2 className="text-xl font-bold text-slate-900">
+          <section className="mt-10 glass-panel rounded-2xl p-6">
+            <h2 className="text-xl font-bold text-white">
               {t(UI_COPY.common.instructions)}
             </h2>
-            <ol className="mt-4 space-y-3 text-sm leading-relaxed text-slate-700">
+            <ol className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
               {tool.instructions.map((step, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 font-mono text-xs font-bold text-blue-700">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-blue-500/30 bg-blue-500/15 font-mono text-xs font-bold text-blue-300">
                     {i + 1}
                   </span>
                   <span>{t(step)}</span>
@@ -198,17 +209,29 @@ export function ToolPage({ slug }: { slug: string }) {
             </ol>
           </section>
 
+          {/* Tool Slot 6: Between Instructions (Native Banner) */}
+          <AdSlot slotId="rzk_tool_between_instructions" className="mt-8" />
+
+          {/* Tool Slot 8: Before FAQ Section */}
+          <AdSlot slotId="rzk_tool_before_faq" className="mt-6" />
+
           {/* Tool FAQs */}
-          <section className="mt-10">
-            <h2 className="mb-4 text-xl font-bold text-slate-900">
+          <section className="mt-8">
+            <h2 className="mb-4 text-xl font-bold text-white">
               {t(UI_COPY.common.faqs)}
             </h2>
             <FaqAccordion items={tool.faqs} />
           </section>
 
+          {/* Tool Slot 7 + Mobile Slot: Before / Between Related Tools */}
+          <div className="mt-8 space-y-4">
+            <AdSlot slotId="rzk_tool_between_related" />
+            <AdSlot slotId="rzk_mob_before_related" />
+          </div>
+
           {/* Related Tools */}
-          <section className="mt-12">
-            <h2 className="mb-4 text-xl font-bold text-slate-900">
+          <section className="mt-10">
+            <h2 className="mb-4 text-xl font-bold text-white">
               {t(UI_COPY.common.relatedTools)}
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -222,34 +245,37 @@ export function ToolPage({ slug }: { slug: string }) {
         {/* Desktop-Only Sidebar */}
         <aside className="hidden lg:col-span-4 lg:block">
           <div className="sticky top-20 space-y-6">
-            <AdSlot slotId="rzk_desktop_sidebar" className="!my-0" />
+            <AdSlot slotId="rzk_desk_sticky_sidebar" />
+            <AdSlot slotId="rzk_desk_right_sidebar" />
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h3 className="text-sm font-bold text-slate-900">
+            <div className="glass-card rounded-2xl p-5">
+              <h3 className="text-sm font-bold text-white">
                 {lang === 'hi' ? 'लोकप्रिय टूल्स' : 'Popular Tools'}
               </h3>
-              <ul className="mt-3 divide-y divide-slate-100">
+              <ul className="mt-3 divide-y divide-white/5">
                 {TOOLS.filter((item) => item.id !== tool.id)
                   .slice(0, 7)
                   .map((item) => (
                     <li key={item.id}>
                       <Link
                         to={`/tools/${item.slug}`}
-                        className="flex items-center gap-2.5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:text-blue-700"
+                        className="flex items-center gap-2.5 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:text-blue-400"
                       >
-                        <ToolIcon name={item.iconName} className="h-4 w-4 text-blue-600 shrink-0" />
+                        <ToolIcon name={item.iconName} className="h-4 w-4 text-blue-400 shrink-0" />
                         <span className="truncate">{t(item.name)}</span>
                       </Link>
                     </li>
                   ))}
               </ul>
             </div>
+
+            <AdSlot slotId="rzk_desk_extra_rectangles" />
           </div>
         </aside>
       </div>
 
-      {/* Pre-Footer Ad Slot */}
-      <AdSlot slotId="rzk_before_footer" className="mt-10" />
+      {/* Tool Slot 9: Before Footer */}
+      <AdSlot slotId="rzk_tool_before_footer" className="mt-10" />
     </div>
   );
 }

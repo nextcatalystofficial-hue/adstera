@@ -77,39 +77,39 @@ export function WordCounter() {
     <div className="space-y-6">
       {/* Live Metric Row */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        <div className="rounded-xl border border-blue-100 bg-blue-50/60 p-3.5">
-          <p className="text-xs font-medium text-blue-700">{lang === 'hi' ? 'शब्द (Words)' : 'Words'}</p>
-          <p className="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-3.5">
+          <p className="text-xs font-medium text-blue-400">{lang === 'hi' ? 'शब्द (Words)' : 'Words'}</p>
+          <p className="mt-1 font-mono text-2xl font-bold text-white tabular-nums">
             {stats.wordCount.toLocaleString('en-IN')}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-          <p className="text-xs text-slate-500">{lang === 'hi' ? 'अक्षर (कुल)' : 'Characters'}</p>
-          <p className="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-white/10 bg-[#080B12] p-3.5">
+          <p className="text-xs text-slate-400">{lang === 'hi' ? 'अक्षर (कुल)' : 'Characters'}</p>
+          <p className="mt-1 font-mono text-2xl font-bold text-white tabular-nums">
             {stats.charWithSpaces.toLocaleString('en-IN')}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-          <p className="text-xs text-slate-500">{lang === 'hi' ? 'बिना स्पेस' : 'No Spaces'}</p>
-          <p className="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-white/10 bg-[#080B12] p-3.5">
+          <p className="text-xs text-slate-400">{lang === 'hi' ? 'बिना स्पेस' : 'No Spaces'}</p>
+          <p className="mt-1 font-mono text-2xl font-bold text-white tabular-nums">
             {stats.charNoSpaces.toLocaleString('en-IN')}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-          <p className="text-xs text-slate-500">{lang === 'hi' ? 'वाक्य' : 'Sentences'}</p>
-          <p className="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-white/10 bg-[#080B12] p-3.5">
+          <p className="text-xs text-slate-400">{lang === 'hi' ? 'वाक्य' : 'Sentences'}</p>
+          <p className="mt-1 font-mono text-2xl font-bold text-white tabular-nums">
             {stats.sentences.toLocaleString('en-IN')}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-          <p className="text-xs text-slate-500">{lang === 'hi' ? 'पैराग्राफ' : 'Paragraphs'}</p>
-          <p className="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-white/10 bg-[#080B12] p-3.5">
+          <p className="text-xs text-slate-400">{lang === 'hi' ? 'पैराग्राफ' : 'Paragraphs'}</p>
+          <p className="mt-1 font-mono text-2xl font-bold text-white tabular-nums">
             {stats.paragraphs.toLocaleString('en-IN')}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-          <p className="text-xs text-slate-500">{lang === 'hi' ? 'पढ़ने का समय' : 'Read Time'}</p>
-          <p className="mt-1 font-mono text-2xl font-bold text-purple-700 tabular-nums">
+        <div className="rounded-xl border border-white/10 bg-[#080B12] p-3.5">
+          <p className="text-xs text-slate-400">{lang === 'hi' ? 'पढ़ने का समय' : 'Read Time'}</p>
+          <p className="mt-1 font-mono text-2xl font-bold text-purple-400 tabular-nums">
             {stats.readingMinutes > 0 ? `${stats.readingMinutes}m` : '0m'}
           </p>
         </div>
@@ -117,7 +117,7 @@ export function WordCounter() {
 
       {/* Textarea */}
       <div>
-        <label htmlFor="word-counter-input" className="mb-1.5 block text-sm font-medium text-slate-700">
+        <label htmlFor="word-counter-input" className="mb-1.5 block text-sm font-medium text-slate-300">
           {lang === 'hi' ? 'अपना टेक्स्ट यहाँ लिखें या पेस्ट करें' : 'Type or paste your text below'}
         </label>
         <textarea
@@ -126,13 +126,13 @@ export function WordCounter() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder={lang === 'hi' ? 'शब्द गिनने के लिए यहाँ टाइप करें...' : 'Start typing or paste an article, essay, or caption...'}
-          className="w-full rounded-2xl border border-slate-300 bg-white p-4 text-base leading-relaxed text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+          className="w-full rounded-2xl border border-white/10 bg-[#080B12] p-4 text-base leading-relaxed text-white placeholder:text-slate-600 focus:border-blue-500 focus:outline-none"
         />
       </div>
 
       {/* Actions + Speaking Time */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-400">
           {lang === 'hi'
             ? `अनुमानित बोलने का समय: ~${stats.speakingMinutes} मिनट (135 शब्द/मिनट)`
             : `Estimated speaking time: ~${stats.speakingMinutes} min (at 135 wpm)`}
@@ -141,7 +141,7 @@ export function WordCounter() {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 whitespace-nowrap"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2 text-sm font-semibold text-white transition-all hover:from-blue-500 hover:to-purple-500 whitespace-nowrap"
           >
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             {copied ? t(UI_COPY.common.copied) : t(UI_COPY.common.copyResult)}
@@ -149,7 +149,7 @@ export function WordCounter() {
           <button
             type="button"
             onClick={() => setText('')}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 whitespace-nowrap"
           >
             <RotateCcw className="h-4 w-4" />
             {t(UI_COPY.common.reset)}
@@ -159,18 +159,18 @@ export function WordCounter() {
 
       {/* Top Keyword Density */}
       {stats.topKeywords.length > 0 && (
-        <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-          <h3 className="mb-3 text-sm font-semibold text-slate-800">
+        <div className="rounded-xl border border-white/10 bg-[#080B12] p-4">
+          <h3 className="mb-3 text-sm font-semibold text-slate-200">
             {lang === 'hi' ? 'शीर्ष कीवर्ड डेंसिटी (SEO)' : 'Top Keyword Density'}
           </h3>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {stats.topKeywords.map((kw) => (
               <div
                 key={kw.word}
-                className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm"
+                className="flex items-center justify-between rounded-lg border border-white/10 bg-[#0D111C] px-3.5 py-2 text-sm"
               >
-                <span className="truncate font-medium text-slate-800">{kw.word}</span>
-                <span className="font-mono text-xs text-slate-500 tabular-nums">
+                <span className="truncate font-medium text-slate-200">{kw.word}</span>
+                <span className="font-mono text-xs text-slate-400 tabular-nums">
                   {kw.count}× ({kw.density}%)
                 </span>
               </div>

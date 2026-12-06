@@ -164,7 +164,7 @@ export function UnitConverter() {
   return (
     <div className="space-y-6">
       {/* Category Selector */}
-      <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-100 p-1.5">
+      <div className="flex flex-wrap gap-1.5 rounded-xl border border-white/10 bg-[#080B12] p-1.5">
         {(Object.keys(CATEGORIES) as CategoryKey[]).map((key) => (
           <button
             key={key}
@@ -172,8 +172,8 @@ export function UnitConverter() {
             onClick={() => handleCategoryChange(key)}
             className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
               category === key
-                ? 'bg-white text-blue-700 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-blue-600 text-white shadow-xs'
+                : 'text-slate-400 hover:bg-white/5 hover:text-white'
             }`}
           >
             {lang === 'hi' ? CATEGORIES[key].hi : CATEGORIES[key].en}
@@ -184,7 +184,7 @@ export function UnitConverter() {
       {/* Converter Controls */}
       <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-11">
         <div className="md:col-span-3">
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-medium text-slate-300">
             {lang === 'hi' ? 'मान (Value)' : 'Value'}
           </label>
           <input
@@ -192,18 +192,18 @@ export function UnitConverter() {
             inputMode="decimal"
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
-            className="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-mono text-base text-slate-900 tabular-nums focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+            className="w-full min-h-[46px] rounded-xl border border-white/10 bg-[#080B12] px-4 py-2.5 font-mono text-base text-white tabular-nums focus:border-blue-500 focus:outline-none"
           />
         </div>
 
         <div className="md:col-span-3">
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-medium text-slate-300">
             {lang === 'hi' ? 'से (From)' : 'From'}
           </label>
           <select
             value={fromUnit}
             onChange={(e) => setFromUnit(e.target.value)}
-            className="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+            className="w-full min-h-[46px] rounded-xl border border-white/10 bg-[#080B12] px-3 py-2.5 text-sm font-medium text-white focus:border-blue-500 focus:outline-none"
           >
             {units.map((u) => (
               <option key={u.id} value={u.id}>
@@ -218,20 +218,20 @@ export function UnitConverter() {
             type="button"
             onClick={handleSwap}
             aria-label="Swap units"
-            className="flex h-[46px] w-[46px] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-700"
+            className="flex h-[46px] w-[46px] items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-blue-500/40 hover:bg-blue-500/15 hover:text-blue-300"
           >
             <ArrowLeftRight className="h-4 w-4" />
           </button>
         </div>
 
         <div className="md:col-span-4">
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-medium text-slate-300">
             {lang === 'hi' ? 'में (To)' : 'To'}
           </label>
           <select
             value={toUnit}
             onChange={(e) => setToUnit(e.target.value)}
-            className="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+            className="w-full min-h-[46px] rounded-xl border border-white/10 bg-[#080B12] px-3 py-2.5 text-sm font-medium text-white focus:border-blue-500 focus:outline-none"
           >
             {units.map((u) => (
               <option key={u.id} value={u.id}>
@@ -243,15 +243,15 @@ export function UnitConverter() {
       </div>
 
       {/* Primary Result */}
-      <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/70 via-white to-purple-50/40 p-6">
+      <div className="rounded-2xl border border-blue-500/25 bg-gradient-to-br from-blue-600/15 via-[#0B1020] to-purple-600/15 p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-semibold text-blue-700">
+            <p className="text-xs font-semibold text-blue-400">
               {lang === 'hi' ? 'परिवर्तित मान' : 'Converted Output'}
             </p>
-            <p className="mt-1 font-mono text-3xl font-bold text-slate-900 tabular-nums">
+            <p className="mt-1 font-mono text-3xl font-bold text-white tabular-nums">
               {valid ? formatNum(converted) : '—'}{' '}
-              <span className="text-lg font-medium text-slate-600">
+              <span className="text-lg font-medium text-slate-400">
                 {units.find((u) => u.id === toUnit)?.label}
               </span>
             </p>
@@ -261,7 +261,7 @@ export function UnitConverter() {
               type="button"
               onClick={handleCopy}
               disabled={!valid}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-40 whitespace-nowrap"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2 text-sm font-semibold text-white transition-all hover:from-blue-500 hover:to-purple-500 disabled:opacity-40 whitespace-nowrap"
             >
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
               {copied ? t(UI_COPY.common.copied) : t(UI_COPY.common.copyResult)}
@@ -269,7 +269,7 @@ export function UnitConverter() {
             <button
               type="button"
               onClick={() => setInputVal('1')}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 whitespace-nowrap"
             >
               <RotateCcw className="h-4 w-4" />
               {t(UI_COPY.common.reset)}
@@ -281,17 +281,17 @@ export function UnitConverter() {
       {/* All-Units Quick Reference Table */}
       {valid && (
         <div>
-          <h3 className="mb-3 text-sm font-semibold text-slate-800">
+          <h3 className="mb-3 text-sm font-semibold text-slate-200">
             {lang === 'hi' ? 'सभी इकाइयों में समतुल्य मान' : 'All Equivalents Quick Reference'}
           </h3>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {units.map((u) => (
               <div
                 key={u.id}
-                className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm"
+                className="flex items-center justify-between rounded-xl border border-white/10 bg-[#080B12] px-4 py-3 text-sm"
               >
-                <span className="text-slate-600">{u.label}</span>
-                <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                <span className="text-slate-400">{u.label}</span>
+                <span className="font-mono font-semibold text-white tabular-nums">
                   {formatNum(convertValue(category, numericVal, fromUnit, u.id))}
                 </span>
               </div>

@@ -71,7 +71,7 @@ export function AttendanceCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-medium text-slate-300">
             {lang === 'hi' ? 'अटेंड की गई कक्षाएं' : 'Classes Attended'}
           </label>
           <input
@@ -79,11 +79,11 @@ export function AttendanceCalculator() {
             min="0"
             value={attendedStr}
             onChange={(e) => setAttendedStr(e.target.value)}
-            className="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-mono text-base text-slate-900 tabular-nums focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+            className="w-full min-h-[46px] rounded-xl border border-white/10 bg-[#080B12] px-4 py-2.5 font-mono text-base text-white tabular-nums focus:border-blue-500 focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-medium text-slate-300">
             {lang === 'hi' ? 'कुल हुई कक्षाएं' : 'Total Classes Held'}
           </label>
           <input
@@ -91,11 +91,11 @@ export function AttendanceCalculator() {
             min="1"
             value={totalStr}
             onChange={(e) => setTotalStr(e.target.value)}
-            className="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-mono text-base text-slate-900 tabular-nums focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+            className="w-full min-h-[46px] rounded-xl border border-white/10 bg-[#080B12] px-4 py-2.5 font-mono text-base text-white tabular-nums focus:border-blue-500 focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-medium text-slate-300">
             {lang === 'hi' ? 'लक्ष्य उपस्थिति (%)' : 'Required Target (%)'}
           </label>
           <input
@@ -104,13 +104,13 @@ export function AttendanceCalculator() {
             max="99"
             value={targetStr}
             onChange={(e) => setTargetStr(e.target.value)}
-            className="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-mono text-base text-slate-900 tabular-nums focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+            className="w-full min-h-[46px] rounded-xl border border-white/10 bg-[#080B12] px-4 py-2.5 font-mono text-base text-white tabular-nums focus:border-blue-500 focus:outline-none"
           />
         </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-slate-500">
+        <span className="text-xs font-medium text-slate-400">
           {lang === 'hi' ? 'सामान्य नियम:' : 'Common Requirements:'}
         </span>
         {TARGETS.map((pct) => (
@@ -120,8 +120,8 @@ export function AttendanceCalculator() {
             onClick={() => setTargetStr(String(pct))}
             className={`min-h-[38px] rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold tabular-nums transition-colors ${
               Number(targetStr) === pct
-                ? 'border-blue-600 bg-blue-600 text-white'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'border-blue-500 bg-blue-600 text-white'
+                : 'border-white/10 bg-[#080B12] text-slate-300 hover:bg-white/5'
             }`}
           >
             {pct}%
@@ -130,25 +130,25 @@ export function AttendanceCalculator() {
       </div>
 
       {/* Results */}
-      <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/70 via-white to-purple-50/40 p-6">
+      <div className="rounded-2xl border border-blue-500/25 bg-gradient-to-br from-blue-600/15 via-[#0B1020] to-purple-600/15 p-6">
         {invalid ? (
-          <p className="text-sm font-medium text-red-700">{statusText}</p>
+          <p className="text-sm font-medium text-red-400">{statusText}</p>
         ) : (
           <div className="space-y-4">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-semibold text-slate-500">
+                <p className="text-xs font-semibold text-slate-400">
                   {lang === 'hi' ? 'वर्तमान उपस्थिति' : 'Current Attendance'}
                 </p>
                 <div className="mt-1 flex items-baseline gap-3">
                   <span
                     className={`font-mono text-4xl font-bold tabular-nums ${
-                      currentPct >= target ? 'text-emerald-700' : 'text-amber-700'
+                      currentPct >= target ? 'text-emerald-400' : 'text-amber-400'
                     }`}
                   >
                     {currentPct.toFixed(2)}%
                   </span>
-                  <span className="text-sm font-medium text-slate-600">
+                  <span className="text-sm font-medium text-slate-400">
                     ({currentPct >= target ? (lang === 'hi' ? 'लक्ष्य से ऊपर' : 'Above Target') : (lang === 'hi' ? 'लक्ष्य से कम' : 'Below Target')})
                   </span>
                 </div>
@@ -158,7 +158,7 @@ export function AttendanceCalculator() {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 whitespace-nowrap"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2 text-sm font-semibold text-white transition-all hover:from-blue-500 hover:to-purple-500 whitespace-nowrap"
                 >
                   {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                   {copied ? t(UI_COPY.common.copied) : t(UI_COPY.common.copyResult)}
@@ -166,7 +166,7 @@ export function AttendanceCalculator() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 whitespace-nowrap"
                 >
                   <RotateCcw className="h-4 w-4" />
                   {t(UI_COPY.common.reset)}
@@ -176,15 +176,15 @@ export function AttendanceCalculator() {
 
             {/* Visual progress bar */}
             <div>
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/10">
                 <div
                   style={{ width: `${Math.min(100, currentPct)}%` }}
                   className={`h-full rounded-full transition-all duration-200 ${
-                    currentPct >= target ? 'bg-emerald-600' : 'bg-amber-500'
+                    currentPct >= target ? 'bg-emerald-500' : 'bg-amber-500'
                   }`}
                 />
               </div>
-              <p className="mt-3 text-sm font-medium text-slate-800">{statusText}</p>
+              <p className="mt-3 text-sm font-medium text-slate-200">{statusText}</p>
             </div>
           </div>
         )}

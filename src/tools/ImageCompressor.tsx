@@ -121,10 +121,10 @@ export function ImageCompressor() {
   return (
     <div className="space-y-6">
       {/* Privacy Notice */}
-      <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-sm text-emerald-900">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+      <div className="flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
         <div>
-          <span className="font-semibold">{t(UI_COPY.common.privacyBannerTitle)}: </span>
+          <span className="font-semibold text-emerald-300">{t(UI_COPY.common.privacyBannerTitle)}: </span>
           <span>{t(UI_COPY.common.privacyBannerText)}</span>
         </div>
       </div>
@@ -136,7 +136,7 @@ export function ImageCompressor() {
           e.preventDefault();
           handleFile(e.dataTransfer.files?.[0]);
         }}
-        className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/60 px-6 py-10 text-center transition-colors hover:border-blue-400 hover:bg-blue-50/30"
+        className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/15 bg-[#080B12] px-6 py-10 text-center transition-colors hover:border-blue-500/60 hover:bg-blue-500/5"
       >
         <input
           ref={fileInputRef}
@@ -146,21 +146,21 @@ export function ImageCompressor() {
           className="hidden"
           id="image-compressor-upload"
         />
-        <Upload className="h-8 w-8 text-blue-600" />
-        <p className="mt-3 text-base font-semibold text-slate-900">
+        <Upload className="h-8 w-8 text-blue-400" />
+        <p className="mt-3 text-base font-semibold text-white">
           {sourceFile
             ? sourceFile.name
             : lang === 'hi'
             ? 'कंप्रेस करने के लिए इमेज चुनें या यहाँ ड्रॉप करें'
             : 'Drop an image here or click to choose a file'}
         </p>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-slate-400">
           {lang === 'hi' ? 'JPG, PNG और WebP समर्थित — पूर्ण ब्राउज़र सुरक्षा' : 'Supports JPG, PNG, and WebP · Processed locally on your device'}
         </p>
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+          className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:from-blue-500 hover:to-purple-500"
         >
           {sourceFile
             ? lang === 'hi' ? 'दूसरी इमेज चुनें' : 'Choose Another Image'
@@ -169,7 +169,7 @@ export function ImageCompressor() {
       </div>
 
       {errorMsg && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
           {errorMsg}
         </div>
       )}
@@ -177,13 +177,13 @@ export function ImageCompressor() {
       {/* Controls & Comparison */}
       {sourceFile && (
         <div className="space-y-6">
-          <div className="grid grid-cols-1 gap-5 rounded-2xl border border-slate-200 bg-white p-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 rounded-2xl border border-white/10 bg-[#080B12] p-5 sm:grid-cols-2">
             <div>
               <div className="mb-2 flex items-center justify-between text-sm">
-                <label htmlFor="quality-range" className="font-medium text-slate-700">
+                <label htmlFor="quality-range" className="font-medium text-slate-300">
                   {lang === 'hi' ? 'कम्प्रेशन क्वालिटी' : 'Compression Quality'}
                 </label>
-                <span className="font-mono font-bold text-blue-700 tabular-nums">{quality}%</span>
+                <span className="font-mono font-bold text-blue-400 tabular-nums">{quality}%</span>
               </div>
               <input
                 id="quality-range"
@@ -193,7 +193,7 @@ export function ImageCompressor() {
                 step="1"
                 value={quality}
                 onChange={(e) => setQuality(Number(e.target.value))}
-                className="w-full accent-blue-600"
+                className="w-full accent-blue-500"
               />
               <div className="mt-1 flex justify-between text-[11px] text-slate-400">
                 <span>{lang === 'hi' ? 'छोटा साइज (10%)' : 'Smaller Size (10%)'}</span>
@@ -202,16 +202,16 @@ export function ImageCompressor() {
             </div>
 
             <div>
-              <label htmlFor="output-format" className="mb-2 block text-sm font-medium text-slate-700">
+              <label htmlFor="output-format" className="mb-2 block text-sm font-medium text-slate-300">
                 {lang === 'hi' ? 'आउटपुट फॉर्मेट' : 'Output Format'}
               </label>
               <select
                 id="output-format"
                 value={format}
                 onChange={(e) => setFormat(e.target.value as OutputMime)}
-                className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 focus:border-blue-600 focus:outline-none"
+                className="w-full min-h-[44px] rounded-xl border border-white/10 bg-[#0D111C] px-3.5 py-2 text-sm font-medium text-white focus:border-blue-500 focus:outline-none"
               >
-                <option value="image/jpeg">JPEG (.jpg) — Best for Photos & Exam Forms</option>
+                <option value="image/jpeg">JPEG (.jpg) — Best for Photos &amp; Exam Forms</option>
                 <option value="image/webp">WebP (.webp) — Smallest Size for Websites</option>
                 <option value="image/png">PNG (.png) — Lossless Transparency</option>
               </select>
@@ -219,44 +219,44 @@ export function ImageCompressor() {
           </div>
 
           {/* Results Summary */}
-          <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/70 via-white to-purple-50/40 p-6">
+          <div className="rounded-2xl border border-blue-500/25 bg-gradient-to-br from-blue-600/15 via-[#0B1020] to-purple-600/15 p-6">
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div>
-                <p className="text-xs text-slate-500">{lang === 'hi' ? 'मूल साइज' : 'Original Size'}</p>
-                <p className="mt-1 font-mono text-lg font-bold text-slate-900 tabular-nums">
+                <p className="text-xs text-slate-400">{lang === 'hi' ? 'मूल साइज' : 'Original Size'}</p>
+                <p className="mt-1 font-mono text-lg font-bold text-white tabular-nums">
                   {formatBytes(sourceFile.size)}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">{lang === 'hi' ? 'कंप्रेस्ड साइज' : 'Compressed Size'}</p>
-                <p className="mt-1 font-mono text-lg font-bold text-blue-700 tabular-nums">
+                <p className="text-xs text-slate-400">{lang === 'hi' ? 'कंप्रेस्ड साइज' : 'Compressed Size'}</p>
+                <p className="mt-1 font-mono text-lg font-bold text-blue-400 tabular-nums">
                   {isProcessing ? '...' : formatBytes(compressedSize)}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">{lang === 'hi' ? 'बचत (Saved)' : 'Reduction'}</p>
+                <p className="text-xs text-slate-400">{lang === 'hi' ? 'बचत (Saved)' : 'Reduction'}</p>
                 <p
                   className={`mt-1 font-mono text-lg font-bold tabular-nums ${
-                    savedPercent > 0 ? 'text-emerald-700' : 'text-amber-700'
+                    savedPercent > 0 ? 'text-emerald-400' : 'text-amber-400'
                   }`}
                 >
                   {isProcessing ? '...' : savedPercent >= 0 ? `-${savedPercent}%` : `+${Math.abs(savedPercent)}%`}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">{lang === 'hi' ? 'आकार (Pixels)' : 'Dimensions'}</p>
-                <p className="mt-1 font-mono text-lg font-semibold text-slate-800 tabular-nums">
+                <p className="text-xs text-slate-400">{lang === 'hi' ? 'आकार (Pixels)' : 'Dimensions'}</p>
+                <p className="mt-1 font-mono text-lg font-semibold text-slate-200 tabular-nums">
                   {dimensions ? `${dimensions.w}×${dimensions.h}` : '—'}
                 </p>
               </div>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-4">
+            <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/10 pt-4">
               <button
                 type="button"
                 onClick={handleDownload}
                 disabled={!compressedUrl || isProcessing}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-40"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:from-blue-500 hover:to-purple-500 disabled:opacity-40"
               >
                 <Download className="h-4 w-4" />
                 {lang === 'hi' ? 'कंप्रेस्ड इमेज डाउनलोड करें' : 'Download Compressed Image'}
@@ -264,7 +264,7 @@ export function ImageCompressor() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10"
               >
                 <RotateCcw className="h-4 w-4" />
                 {t(UI_COPY.common.reset)}
@@ -275,24 +275,24 @@ export function ImageCompressor() {
           {/* Preview */}
           {compressedUrl && (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-slate-200 bg-white p-3">
-                <p className="mb-2 text-xs font-semibold text-slate-500">
+              <div className="rounded-xl border border-white/10 bg-[#080B12] p-3">
+                <p className="mb-2 text-xs font-semibold text-slate-400">
                   {lang === 'hi' ? 'मूल प्रीव्यू' : 'Original Preview'} ({formatBytes(sourceFile.size)})
                 </p>
                 <img
                   src={sourceUrl}
                   alt="Original uploaded preview"
-                  className="max-h-64 w-full rounded-lg bg-slate-100 object-contain"
+                  className="max-h-64 w-full rounded-lg bg-[#04060A] object-contain"
                 />
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-3">
-                <p className="mb-2 text-xs font-semibold text-blue-700">
+              <div className="rounded-xl border border-white/10 bg-[#080B12] p-3">
+                <p className="mb-2 text-xs font-semibold text-blue-400">
                   {lang === 'hi' ? 'कंप्रेस्ड प्रीव्यू' : 'Compressed Preview'} ({formatBytes(compressedSize)})
                 </p>
                 <img
                   src={compressedUrl}
                   alt="Compressed output preview"
-                  className="max-h-64 w-full rounded-lg bg-slate-100 object-contain"
+                  className="max-h-64 w-full rounded-lg bg-[#04060A] object-contain"
                 />
               </div>
             </div>

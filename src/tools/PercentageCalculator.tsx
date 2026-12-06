@@ -110,7 +110,7 @@ export function PercentageCalculator() {
   return (
     <div className="space-y-6">
       {/* Mode Segmented Bar */}
-      <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1.5 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-white/10 bg-[#080B12] p-1.5 sm:grid-cols-4">
         {modes.map((m) => (
           <button
             key={m.id}
@@ -133,8 +133,8 @@ export function PercentageCalculator() {
             }}
             className={`min-h-[42px] rounded-lg px-3 py-2 text-xs font-semibold transition-colors sm:text-sm ${
               mode === m.id
-                ? 'bg-white text-blue-700 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-blue-600 text-white shadow-xs'
+                : 'text-slate-400 hover:bg-white/5 hover:text-white'
             }`}
           >
             {lang === 'hi' ? m.hi : m.en}
@@ -145,26 +145,26 @@ export function PercentageCalculator() {
       {/* Inputs */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">{labelA}</label>
+          <label className="mb-1.5 block text-sm font-medium text-slate-300">{labelA}</label>
           <input
             type="number"
             inputMode="decimal"
             value={valA}
             onChange={(e) => setValA(e.target.value)}
             placeholder="0"
-            className="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-mono text-base text-slate-900 tabular-nums focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+            className="w-full min-h-[46px] rounded-xl border border-white/10 bg-[#080B12] px-4 py-2.5 font-mono text-base text-white tabular-nums focus:border-blue-500 focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">{labelB}</label>
+          <label className="mb-1.5 block text-sm font-medium text-slate-300">{labelB}</label>
           <input
             type="number"
             inputMode="decimal"
             value={valB}
             onChange={(e) => setValB(e.target.value)}
             placeholder="0"
-            className="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-mono text-base text-slate-900 tabular-nums focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+            className="w-full min-h-[46px] rounded-xl border border-white/10 bg-[#080B12] px-4 py-2.5 font-mono text-base text-white tabular-nums focus:border-blue-500 focus:outline-none"
           />
         </div>
       </div>
@@ -176,8 +176,8 @@ export function PercentageCalculator() {
             onClick={() => setAddSubOp('add')}
             className={`min-h-[40px] rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
               addSubOp === 'add'
-                ? 'border-blue-600 bg-blue-50 text-blue-700'
-                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                ? 'border-blue-500 bg-blue-500/20 text-blue-300'
+                : 'border-white/10 bg-[#080B12] text-slate-400 hover:text-white'
             }`}
           >
             {lang === 'hi' ? '+ प्रतिशत जोड़ें (Add)' : '+ Add Percentage'}
@@ -187,8 +187,8 @@ export function PercentageCalculator() {
             onClick={() => setAddSubOp('sub')}
             className={`min-h-[40px] rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
               addSubOp === 'sub'
-                ? 'border-purple-600 bg-purple-50 text-purple-700'
-                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                ? 'border-purple-500 bg-purple-500/20 text-purple-300'
+                : 'border-white/10 bg-[#080B12] text-slate-400 hover:text-white'
             }`}
           >
             {lang === 'hi' ? '− प्रतिशत घटाएं (Discount)' : '− Subtract Percentage'}
@@ -197,20 +197,20 @@ export function PercentageCalculator() {
       )}
 
       {/* Result Card */}
-      <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/70 via-white to-purple-50/50 p-6">
+      <div className="rounded-2xl border border-blue-500/25 bg-gradient-to-br from-blue-600/15 via-[#0B1020] to-purple-600/15 p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-blue-700">
+            <p className="text-xs font-semibold tracking-wide text-blue-400">
               {lang === 'hi' ? 'सटीक परिणाम' : 'Calculated Result'}
             </p>
-            <p className="mt-1 font-mono text-3xl font-bold text-slate-900 tabular-nums sm:text-4xl">
+            <p className="mt-1 font-mono text-3xl font-bold text-white tabular-nums sm:text-4xl">
               {hasValidNumbers ? primaryAnswer : '—'}
             </p>
             {hasValidNumbers && secondaryDetail && (
-              <p className="mt-1.5 text-sm text-slate-600">{secondaryDetail}</p>
+              <p className="mt-1.5 text-sm text-slate-300">{secondaryDetail}</p>
             )}
             {hasValidNumbers && formulaLine && (
-              <p className="mt-1 font-mono text-xs text-slate-500 tabular-nums">{formulaLine}</p>
+              <p className="mt-1 font-mono text-xs text-slate-400 tabular-nums">{formulaLine}</p>
             )}
           </div>
 
@@ -219,7 +219,7 @@ export function PercentageCalculator() {
               type="button"
               onClick={handleCopy}
               disabled={!hasValidNumbers}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-40 whitespace-nowrap"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:from-blue-500 hover:to-purple-500 disabled:opacity-40 whitespace-nowrap"
             >
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
               {copied ? t(UI_COPY.common.copied) : t(UI_COPY.common.copyResult)}
@@ -227,7 +227,7 @@ export function PercentageCalculator() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 whitespace-nowrap"
             >
               <RotateCcw className="h-4 w-4" />
               {t(UI_COPY.common.reset)}

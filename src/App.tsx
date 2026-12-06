@@ -1,9 +1,9 @@
 import { RouterProvider, useRouter } from './context/RouterContext';
 import { LanguageProvider } from './context/LanguageContext';
-import { AdManagerProvider } from './context/AdManagerContext';
+import { AdMasterProvider } from './context/AdMasterContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { AdSlot, AdsterraGlobalScripts } from './components/AdSlot';
+import { AdSlot, FixedSocialBar, TopAdvertisementZones } from './components/AdSlot.jsx';
 import { HomePage } from './pages/HomePage';
 import { AllToolsPage } from './pages/AllToolsPage';
 import { ToolPage } from './pages/ToolPage';
@@ -76,22 +76,27 @@ function AppShell() {
   const isAdManager = pathname.startsWith('/ad-manager');
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-slate-900">
-      <Header />
-
-      {/* Ad Slot 1: Below website navigation (omitted on /ad-manager admin page) */}
+    <div className="flex min-h-screen flex-col overflow-x-hidden bg-[#07090F] text-slate-100">
+      {/* Optional Above-Navigation Content Slot (configurable in AD_MASTER_CODES) */}
       {!isAdManager && (
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AdSlot slotId="rzk_below_nav" className="!my-3" />
+          <AdSlot slotId="rzk_home_above_nav" className="my-2" />
         </div>
       )}
+
+      <Header />
+
+      {/* Top Advertisement Zones (728x90, 320x50, 970x90, Native, Responsive) */}
+      {!isAdManager && <TopAdvertisementZones />}
 
       <div className="flex-1">
         <AppRoutes />
       </div>
 
       <Footer />
-      <AdsterraGlobalScripts />
+
+      {/* Fixed Bottom Social Bar with safe mobile & desktop clearance */}
+      <FixedSocialBar />
     </div>
   );
 }
@@ -100,9 +105,9 @@ export default function App() {
   return (
     <RouterProvider>
       <LanguageProvider>
-        <AdManagerProvider>
+        <AdMasterProvider>
           <AppShell />
-        </AdManagerProvider>
+        </AdMasterProvider>
       </LanguageProvider>
     </RouterProvider>
   );
