@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ad-manager
+
+# Replace https://your-domain.com with your production domain before deploying
+Sitemap: https://your-domain.com/sitemap.xml
